@@ -1,0 +1,7 @@
+node_modules/
+.wrangler/
+.dev.vars
+.jwt-secret
+.secrets.tmp.json
+d1-data.sql
+pg-export.json

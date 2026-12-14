@@ -1,0 +1,2 @@
+/usr/local/bin/cloudflared
+cloudflared version 2026.10.1 (built 2026-10-15-17:08 UTC)

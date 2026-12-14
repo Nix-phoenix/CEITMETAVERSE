@@ -33,12 +33,19 @@ const API_ENDPOINTS = {
     register:    `${API_CONFIG.baseURL}/register`,
     login:       `${API_CONFIG.baseURL}/login`,
     googleAuth:  `${API_CONFIG.baseURL}/auth/google`,
+    me:          `${API_CONFIG.baseURL}/auth/me`,
+    logoutAll:   `${API_CONFIG.baseURL}/auth/logout-all`,
 
     // Games
     addGame:              `${API_CONFIG.baseURL}/addGame`,
+    // Uploading a game: start (details + cover) → one PUT per file → finish
+    uploadStart:          `${API_CONFIG.baseURL}/games/upload`,
+    uploadFile: (id, path) => `${API_CONFIG.baseURL}/games/${encodeURIComponent(id)}/files/${String(path).split('/').map(encodeURIComponent).join('/')}`,
+    uploadFinish: (id) => `${API_CONFIG.baseURL}/games/${encodeURIComponent(id)}/upload/finish`,
     gamesList:            `${API_CONFIG.baseURL}/games`,
     gameById:  (id) =>   `${API_CONFIG.baseURL}/games/${id}`,
     playGame:  (id) =>   `${API_CONFIG.baseURL}/play/${id}`,
+    downloadGame: (id) => `${API_CONFIG.baseURL}/download/${id}`,
 
     // User / Profile
     userProfile: (id) => `${API_CONFIG.baseURL}/profile/${id}`,
@@ -71,13 +78,14 @@ async function apiCall(url, options = {}) {
 
     const fetchOptions = { method, headers };
 
-    if (body !== undefined) {
-        if (isForm) {
+    if (body !== undefined && body !== null) {
+        if (isForm || (typeof FormData !== 'undefined' && body instanceof FormData)) {
             // FormData: let the browser set Content-Type (including boundary)
             fetchOptions.body = body;
         } else {
             headers['Content-Type'] = 'application/json';
-            fetchOptions.body = JSON.stringify(body);
+            // Accepts a plain object, or a string that is already JSON
+            fetchOptions.body = typeof body === 'string' ? body : JSON.stringify(body);
         }
     }
 
@@ -115,4 +123,25 @@ function clearAuthSession() {
 
 function getAuthToken() {
     return sessionStorage.getItem('authToken') || localStorage.getItem('authToken') || null;
+}
+
+// The server issues a new token when the password changes (older tokens stop
+// working). Store it wherever the current session lives.
+function updateAuthToken(token) {
+    if (!token) return;
+    const store = !sessionStorage.getItem('authToken') && localStorage.getItem('authToken')
+        ? localStorage
+        : sessionStorage;
+    store.setItem('authToken', token);
+}
+
+// ── Safe HTML output ──────────────────────────────────────────────────────────
+// Always wrap text that came from the API (game titles, descriptions, tags,
+// user names) in escapeHtml() before placing it inside innerHTML / template
+// HTML. Otherwise a game called <img onerror=...> would run script in every
+// visitor's browser.
+function escapeHtml(value) {
+    return String(value === undefined || value === null ? '' : value).replace(/[&<>"']/g, (ch) => (
+        { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]
+    ));
 }

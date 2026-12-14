@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <script src="../env.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Explore projects and learning activities from CEIT Metaverse and Game at the National University of Laos.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <title>Projects | CEIT Metaverse and Game</title>
+    <style>
+        body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
+        * { scrollbar-width: thin; scrollbar-color: #2c2c2e #111; }
+        ::-webkit-scrollbar { width: 5px; }
+        ::-webkit-scrollbar-track { background: #111; }
+        ::-webkit-scrollbar-thumb { background: #3a3a3c; border-radius: 4px; }
+        .nav-blur { backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px); }
+        .btn-primary { background: #0071e3; transition: background 0.2s ease; }
+        .btn-primary:hover { background: #0077ed; }
+        .activity-timeline { border-left: 1px solid rgba(0, 113, 227, 0.35); }
+    </style>
+</head>
+<body class="bg-black text-[#f5f5f7] min-h-screen flex flex-col">
+    <nav class="w-full nav-blur bg-black/80 border-b border-white/[0.06] px-6 h-16 flex items-center justify-between sticky top-0 z-40">
+        <div class="flex items-center gap-8">
+            <a href="../HomePage.html" class="hover:opacity-75 transition-opacity duration-200 flex items-center gap-2">
+                <img src="../Image/logo.png" alt="CEIT" class="h-7 w-auto hidden sm:block">
+                <span class="text-sm font-semibold sm:hidden tracking-wider text-[#0071e3]">CMG</span>
+            </a>
+            <div class="hidden md:flex items-center gap-8">
+                <a href="../HomePage.html" class="text-base font-medium text-[#86868b] hover:text-[#f5f5f7] transition-colors">Home</a>
+                <a href="../Catagory.html" class="text-base font-medium text-[#86868b] hover:text-[#f5f5f7] transition-colors">Catalog</a>
+                <a href="../About.html" class="text-base font-medium text-[#86868b] hover:text-[#f5f5f7] transition-colors">About</a>
+                <a href="About-Project.html" aria-current="page" class="text-base font-medium text-[#f5f5f7] border-b-2 border-[#0071e3] pb-1">Projects</a>
+                <a href="News.html" class="text-base font-medium text-[#86868b] hover:text-[#f5f5f7] transition-colors">News</a>
+            </div>
+        </div>
+        <a href="../Profile.html" class="btn-primary text-white text-base font-medium px-5 py-2.5 rounded-full">Profile</a>
+    </nav>
+
+    <main class="flex-1">
+        <section class="relative overflow-hidden px-6 pt-20 pb-16 md:pt-28 md:pb-24">
+            <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
+                <div class="absolute -top-24 left-1/4 w-[520px] h-[400px] bg-[#0071e3]/[0.16] rounded-full blur-[140px]"></div>
+                <div class="absolute bottom-0 right-10 w-[340px] h-[300px] bg-[#00ffcc]/[0.07] rounded-full blur-[120px]"></div>
+            </div>
+            <div class="relative max-w-6xl mx-auto">
+                <p class="text-[#0071e3] text-xs font-semibold tracking-[0.16em] uppercase mb-5">NUOL &bull; Computer Engineering and Information Technology</p>
+                <h1 class="max-w-4xl text-4xl sm:text-6xl font-extrabold tracking-tight leading-[1.06] mb-6">
+                    Projects that bring <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#0071e3] to-[#00ffcc]">ideas to life.</span>
+                </h1>
+                <p class="max-w-2xl text-[#a1a1a6] text-lg leading-relaxed mb-8">
+                    CEIT Metaverse and Game is a creative team at the National University of Laos. We make interactive experiences, explore 3D and virtual reality, and share practical skills with students and partners.
+                </p>
+                <div class="flex flex-wrap items-center gap-3">
+                    <a href="#featured-projects" class="inline-flex items-center gap-2 btn-primary text-white px-6 py-3 rounded-full font-medium text-sm">
+                        Explore our work <span aria-hidden="true">&darr;</span>
+                    </a>
+                    <a href="News.html" class="inline-flex items-center gap-2 bg-[#1c1c1e] border border-white/[0.1] hover:bg-[#2c2c2e] text-[#f5f5f7] px-6 py-3 rounded-full font-medium text-sm transition-colors">
+                        News &amp; activities <span aria-hidden="true">&rarr;</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section id="featured-projects" class="px-6 pb-20 scroll-mt-20">
+            <div class="max-w-6xl mx-auto">
+                <div class="mb-8">
+                    <p class="text-xs font-semibold tracking-[0.15em] uppercase text-[#86868b] mb-2">Selected work</p>
+                    <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">Projects and learning activities</h2>
+                    <p class="text-sm text-[#86868b] mt-2 max-w-2xl">A selection of collaborations, training, and technical work by the CEIT community.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
+                    <article class="bg-[#1c1c1e] border border-white/[0.08] rounded-2xl overflow-hidden flex flex-col group hover:border-[#0071e3]/50 transition-colors">
+                        <div class="w-full h-48 bg-gradient-to-br from-[#0d2a42] via-[#163f60] to-[#071b2b] flex items-center justify-center relative overflow-hidden">
+                            <div class="absolute inset-0 opacity-20 bg-[radial-gradient(circle_at_center,_rgba(255,255,255,0.6),transparent_40%)]"></div>
+                            <div class="relative text-center">
+                                <p class="text-[10px] font-bold uppercase tracking-[0.25em] text-[#8ed2ff]">Flagship</p>
+                                <h3 class="mt-2 text-3xl font-black tracking-tight text-white">AEDES</h3>
+                            </div>
+                        </div>
+                        <div class="p-6 flex flex-col flex-1">
+                            <p class="text-xs font-semibold tracking-wider uppercase text-[#0071e3] mb-3">Health • VR</p>
+                            <h3 class="text-xl font-bold mb-3">AEDES — Action and Education for Dengue Elimination Strategies</h3>
+                            <p class="text-sm text-[#a1a1a6] leading-relaxed mb-6">
+                                An immersive learning experience for lower-secondary students to learn mosquito behavior, prevention practices, and community health action.
+                            </p>
+                            <a href="InformationOfProject/Project1.html" class="mt-auto inline-flex items-center gap-2 text-sm font-semibold text-[#0071e3] hover:text-[#3399ff]">
+                                View project <span aria-hidden="true">&rarr;</span>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Empty Card 2 -->
+                    <article class="bg-[#1c1c1e] border border-white/[0.08] rounded-2xl overflow-hidden flex flex-col group hover:border-[#0071e3]/50 transition-colors">
+                        <div class="w-full h-48 bg-[#2c2c2e] flex items-center justify-center text-[#86868b] text-sm font-medium">
+                            [ Image Placeholder ]
+                        </div>
+                        <div class="p-6 flex flex-col flex-1">
+                            <p class="text-xs font-semibold tracking-wider uppercase text-[#0071e3] mb-3">[ Category Tag ]</p>
+                            <h3 class="text-xl font-bold mb-3">[ Project Title ]</h3>
+                            <p class="text-sm text-[#a1a1a6] leading-relaxed mb-6">
+                                [ Write your project description here... ]
+                            </p>
+                            <a href="#" class="mt-auto inline-flex items-center gap-2 text-sm font-semibold text-[#0071e3] hover:text-[#3399ff]">
+                                [ Read more link ] <span aria-hidden="true">&rarr;</span>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Empty Card 3 -->
+                    <article class="bg-[#1c1c1e] border border-white/[0.08] rounded-2xl overflow-hidden flex flex-col group hover:border-[#0071e3]/50 transition-colors">
+                        <div class="w-full h-48 bg-[#2c2c2e] flex items-center justify-center text-[#86868b] text-sm font-medium">
+                            [ Image Placeholder ]
+                        </div>
+                        <div class="p-6 flex flex-col flex-1">
+                            <p class="text-xs font-semibold tracking-wider uppercase text-[#0071e3] mb-3">[ Category Tag ]</p>
+                            <h3 class="text-xl font-bold mb-3">[ Project Title ]</h3>
+                            <p class="text-sm text-[#a1a1a6] leading-relaxed mb-6">
+                                [ Write your project description here... ]
+                            </p>
+                            <a href="#" class="mt-auto inline-flex items-center gap-2 text-sm font-semibold text-[#0071e3] hover:text-[#3399ff]">
+                                [ Read more link ] <span aria-hidden="true">&rarr;</span>
+                            </a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="border-t border-white/[0.06] py-8 px-6">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-[#86868b]">
+            <p>Copyright &copy; 2026 CEIT Metaverse and Game. All rights reserved.</p>
+            <a href="mailto:ceit.meta@nuol.edu.la" class="hover:text-[#f5f5f7]">ceit.meta@nuol.edu.la</a>
+        </div>
+    </footer>
+    <script src="../ui-utils.js"></script>
+</body>
+</html>

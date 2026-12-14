@@ -1,0 +1,10 @@
+Checking for an existing cloudflared tunnel...
+cloudflared is already running, reusing existing tunnel.
+D:\CEITMETAVERSE\Script\start-cloudflare-tunnel.ps1 : Could not determine the tunnel URL. Check /tmp/cloudflared.log 
+inside WSL (Debian) for details.
+At D:\CEITMETAVERSE\Script\start-cloudflare-tunnel.ps1:40 char:5
++     Write-Error "Could not determine the tunnel URL. Check $LogPath i ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [Write-Error], WriteErrorException
+    + FullyQualifiedErrorId : Microsoft.PowerShell.Commands.WriteErrorException,start-cloudflare-tunnel.ps1
+ 

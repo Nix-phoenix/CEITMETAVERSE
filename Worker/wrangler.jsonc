@@ -1,0 +1,52 @@
+{
+  // CEIT Metaverse API. Deploy with:  npx wrangler deploy   (see README.md)
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "ceitmetaverse-api",
+  "main": "src/index.js",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat"],
+
+  // Same port as the old Express server, so WebPage/env.js finds it locally.
+  "dev": { "port": 5000 },
+
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "ceit-db",
+      // Replace with the id printed by:  npx wrangler d1 create ceit-db
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations"
+    }
+  ],
+
+  "r2_buckets": [
+    { "binding": "FILES", "bucket_name": "ceit-files" }
+  ],
+
+  // Request ceilings (period is 10 or 60 seconds). namespace_id is any number
+  // unique within your account.
+  "ratelimits": [
+    { "name": "API_LIMITER", "namespace_id": "4101", "simple": { "limit": 300, "period": 60 } },
+    { "name": "REGISTER_LIMITER", "namespace_id": "4102", "simple": { "limit": 5, "period": 60 } },
+    { "name": "UPLOAD_LIMITER", "namespace_id": "4103", "simple": { "limit": 10, "period": 60 } }
+  ],
+
+  // Daily: delete uploads that were started but never finished.
+  "triggers": { "crons": ["17 3 * * *"] },
+
+  "vars": {
+    // Your Cloudflare Pages address. Comma-separated; "*" matches part of a host.
+    "ALLOWED_ORIGIN": "https://*.pages.dev",
+    "GOOGLE_CLIENT_ID": "",
+    "PBKDF2_ITERATIONS": "60000",
+    "MAX_GAME_FILE_MB": "95",
+    "MAX_GAME_SIZE_MB": "2048",
+    "MAX_IMAGE_SIZE_MB": "5",
+    "ALLOW_EXE_UPLOADS": "false",
+    "GAME_SANDBOX": "false",
+    "GAME_CROSS_ORIGIN_ISOLATION": "false"
+  },
+  // JWT_SECRET is a secret, not a var:  npx wrangler secret put JWT_SECRET
+
+  "observability": { "enabled": true }
+}

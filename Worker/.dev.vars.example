@@ -1,0 +1,3 @@
+# Copy to .dev.vars for "npm run dev" (local only, never committed).
+# Make one with:  node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"
+JWT_SECRET=
