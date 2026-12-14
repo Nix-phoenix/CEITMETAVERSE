@@ -8,3 +8,13 @@ Script/DataBase/node_modules/
 Script/DataBase/node_modules/
 .env
 Script/DataBase/uploads/
+uploads/.tmp/
+
+# Cloudflare Worker (see Worker/README.md)
+Worker/node_modules/
+Worker/.wrangler/
+Worker/.dev.vars
+Worker/.jwt-secret
+Worker/.secrets.tmp.json
+Worker/d1-data.sql
+Worker/pg-export.json

@@ -7,19 +7,30 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
-  // Connection URL moved to prisma.config.ts per Prisma config changes.
-  // Set your connection string in Script/DataBase/.env (DATABASE_URL)
-  // and use prisma.config.ts for migrations and client options.
+// Set DATABASE_URL in Script/DataBase/.env (local) or through docker-compose.
+
+enum Role {
+  USER
+  ADMIN
+}
 
 model User {
   id             String   @id @db.Text @map("id")
   username       String   @unique @db.VarChar(50) @map("username")
   email          String   @unique @db.VarChar(100) @map("email")
+  // bcrypt hash, or "!" for accounts that have no password (Google sign-in).
   password       String   @db.VarChar(255) @map("password")
   fullName       String?  @db.VarChar(100) @map("full_name")
   profilePicture String?  @db.VarChar(255) @map("profile_picture")
   bio            String?  @db.Text @map("bio")
   createdAt      DateTime @default(now()) @db.Timestamp(3) @map("created_at")
+  // ADMIN may edit or delete any game or account. Granted with scripts/set-role.js.
+  role           Role     @default(USER) @map("role")
+  // Google account ID ("sub"), set when the user signs in with Google.
+  googleId       String?  @unique @db.VarChar(64) @map("google_id")
+  // Embedded in every login token. Raising it signs the user out everywhere.
+  tokenVersion   Int      @default(0) @map("token_version")
+  updatedAt      DateTime @default(now()) @updatedAt @db.Timestamp(3) @map("updated_at")
 
   games Game[] @relation("UserGames")
 
@@ -37,6 +48,7 @@ model Game {
   gameFile   String?  @db.VarChar(255) @map("game_file")
   creatorId  String?  @db.Text @map("creator_id")
   createdAt  DateTime @default(now()) @db.Timestamp(3) @map("created_at")
+  updatedAt  DateTime @default(now()) @updatedAt @db.Timestamp(3) @map("updated_at")
 
   creator User? @relation("UserGames", fields: [creatorId], references: [id], onDelete: SetNull, onUpdate: Cascade)
 

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <script src="../../env.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <meta name="description" content="Learn about AEDES, CEIT Metaverse and Game's virtual-reality dengue education programme.">
+    <title>AEDES | CEIT Metaverse and Game</title>
+    <style>
+        body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
+        * { scrollbar-width: thin; scrollbar-color: #2c2c2e #111; }
+        ::-webkit-scrollbar { width: 5px; }
+        ::-webkit-scrollbar-track { background: #111; }
+        ::-webkit-scrollbar-thumb { background: #3a3a3c; border-radius: 4px; }
+        .nav-blur { backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px); }
+        .btn-primary { background: #0071e3; transition: background 0.2s ease, transform 0.1s ease; }
+        .btn-primary:hover { background: #0077ed; }
+        .btn-primary:active { transform: scale(0.98); }
+        .module-row:last-child { border-bottom: 0; }
+        .project-glow {
+            background:
+                radial-gradient(ellipse at 8% 0%, rgba(0, 113, 227, 0.13), transparent 38%),
+                #111820;
+        }
+        @media (max-width: 640px) {
+            .module-row { grid-template-columns: 2rem minmax(0, 1fr); }
+            .module-status { grid-column: 2; justify-self: start; }
+        }
+    </style>
+</head>
+<body class="bg-black text-[#f5f5f7] flex flex-col min-h-screen">
+    <nav class="w-full nav-blur bg-black/80 border-b border-white/[0.06] px-6 h-16 flex items-center justify-between sticky top-0 z-40">
+        <div class="flex items-center gap-8">
+            <a href="../../HomePage.html" class="hover:opacity-75 transition-opacity duration-200">
+                <div class="hidden sm:block">
+                    <img src="../../Image/logo.png" alt="CEIT" class="h-7 w-auto">
+                </div>
+                <span class="text-sm font-semibold sm:hidden">CMG</span>
+            </a>
+            <div class="hidden md:flex items-center gap-8">
+                <a href="../../HomePage.html" class="text-base font-medium text-[#86868b] hover:text-[#f5f5f7] transition-colors">Home</a>
+                <a href="../../Catagory.html" class="text-base font-medium text-[#86868b] hover:text-[#f5f5f7] transition-colors">Catalog</a>
+                <a href="../../About.html" class="text-base font-medium text-[#86868b] hover:text-[#f5f5f7] transition-colors">About</a>
+                <a href="../About-Project.html" aria-current="page" class="text-base font-medium text-[#f5f5f7] border-b-2 border-[#0071e3] pb-1">Projects</a>
+                <a href="../News.html" class="text-base font-medium text-[#86868b] hover:text-[#f5f5f7] transition-colors">News</a>
+            </div>
+        </div>
+        <a href="../../Profile.html" class="hidden sm:inline-flex items-center gap-2 btn-primary text-white text-base font-medium px-5 py-2.5 rounded-full transition">
+            Profile
+        </a>
+    </nav>
+
+    <main class="flex-1">
+        <section class="max-w-6xl mx-auto px-6 pt-12 pb-8 sm:pt-16">
+            <a href="../About-Project.html" class="inline-flex items-center gap-2 text-sm text-[#86868b] hover:text-[#f5f5f7] transition-colors mb-8">
+                <span aria-hidden="true">&larr;</span> All projects
+            </a>
+            <p class="text-[#0071e3] text-xs font-semibold tracking-[0.14em] uppercase mb-4">
+                CEIT Metaverse and Game <span class="text-[#86868b]">&bull;</span> Flagship project
+            </p>
+            <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
+                <div class="max-w-4xl">
+                    <h1 class="text-4xl sm:text-6xl font-bold tracking-tight leading-[1.05] mb-5">
+                        AEDES <span class="text-[#f0bd36]">—</span> Action and Education for Dengue Elimination Strategies
+                    </h1>
+                    <p class="max-w-3xl text-[#86868b] text-lg leading-relaxed">
+                        A virtual-reality dengue education programme helping students understand the Aedes mosquito and take action to reduce breeding sites at school and at home.
+                    </p>
+                </div>
+                <span class="shrink-0 self-start lg:self-auto inline-flex items-center rounded-full border border-[#f0bd36]/30 bg-[#f0bd36]/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-[#f0bd36]">
+                    Health <span class="mx-2 text-[#86868b]">&bull;</span> Virtual reality
+                </span>
+            </div>
+        </section>
+
+        <section class="max-w-6xl mx-auto px-6 pb-14">
+            <div class="project-glow rounded-3xl border border-white/[0.08] overflow-hidden shadow-2xl shadow-black/30">
+                <div class="grid lg:grid-cols-[1.55fr_1fr]">
+                    <div class="p-5 sm:p-8 lg:p-10">
+                        <div class="flex items-center gap-3 mb-5">
+                            <span class="text-[#f0bd36] text-xs font-semibold tracking-[0.14em] uppercase">The learning experience</span>
+                            <span class="h-px flex-1 bg-white/[0.08]"></span>
+                        </div>
+                        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mb-3">Three modules. One healthier community.</h2>
+                        <p class="text-[#86868b] leading-relaxed mb-8 max-w-2xl">
+                            Across three VR modules—around four hours in total—students become Mosquito Detectives. They explore the mosquito life cycle and practise the national 5 U source-reduction measures.
+                        </p>
+
+                        <div class="rounded-2xl border border-white/[0.08] bg-[#0b1118]/80 overflow-hidden">
+                            <div class="module-row grid grid-cols-[2rem_minmax(0,1fr)_auto] items-center gap-3 sm:gap-4 px-4 sm:px-5 py-4 border-b border-white/[0.08]">
+                                <span class="text-xs font-bold tracking-wider text-[#86868b]">M1</span>
+                                <span class="font-medium leading-snug">The Mosquito Survival Challenge</span>
+                                <span class="module-status rounded-full bg-emerald-400/10 px-3 py-1 text-[11px] font-semibold text-emerald-300">Live</span>
+                            </div>
+                            <div class="module-row grid grid-cols-[2rem_minmax(0,1fr)_auto] items-center gap-3 sm:gap-4 px-4 sm:px-5 py-4 border-b border-white/[0.08]">
+                                <span class="text-xs font-bold tracking-wider text-[#86868b]">M2</span>
+                                <span class="font-medium leading-snug">The Aedes Action Detective</span>
+                                <span class="module-status rounded-full bg-amber-300/10 px-3 py-1 text-[11px] font-semibold text-[#f0bd36]">In development</span>
+                            </div>
+                            <div class="module-row grid grid-cols-[2rem_minmax(0,1fr)_auto] items-center gap-3 sm:gap-4 px-4 sm:px-5 py-4">
+                                <span class="text-xs font-bold tracking-wider text-[#86868b]">M3</span>
+                                <span class="font-medium leading-snug">The Community Health Leader</span>
+                                <span class="module-status rounded-full bg-amber-300/10 px-3 py-1 text-[11px] font-semibold text-[#f0bd36]">In development</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <aside class="border-t lg:border-t-0 lg:border-l border-white/[0.08] bg-black/15 p-5 sm:p-8 lg:p-10">
+                        <h2 class="text-xs font-semibold tracking-[0.14em] uppercase text-[#86868b] mb-5">Project details</h2>
+                        <dl class="divide-y divide-white/[0.08]">
+                            <div class="py-4 first:pt-0">
+                                <dt class="text-xs font-semibold uppercase tracking-[0.12em] text-[#0071e3] mb-2">Target users</dt>
+                                <dd class="text-sm sm:text-base leading-relaxed text-[#d1d1d6]">Lower-secondary students and their teachers</dd>
+                            </div>
+                            <div class="py-4">
+                                <dt class="text-xs font-semibold uppercase tracking-[0.12em] text-[#0071e3] mb-2">Technology</dt>
+                                <dd class="text-sm sm:text-base leading-relaxed text-[#d1d1d6]">Unity, GAMA agent-based model, Meta Quest 3, and M2L2 mobile lab</dd>
+                            </div>
+                            <div class="py-4">
+                                <dt class="text-xs font-semibold uppercase tracking-[0.12em] text-[#0071e3] mb-2">Scientific review</dt>
+                                <dd class="text-sm sm:text-base leading-relaxed text-[#d1d1d6]">Reviewed by medical entomologist Dr Sébastien Marcombe, with CMPE, Ministry of Health validation at the co-creation workshop.</dd>
+                            </div>
+                            <div class="py-4">
+                                <dt class="text-xs font-semibold uppercase tracking-[0.12em] text-[#0071e3] mb-2">Partners &amp; funding</dt>
+                                <dd class="text-sm sm:text-base leading-relaxed text-[#d1d1d6]">SIMPLE (EU, NDICA ASIA/2022/438-619), IRD, and BeDev Consulting</dd>
+                            </div>
+                            <div class="py-4 last:pb-0">
+                                <dt class="text-xs font-semibold uppercase tracking-[0.12em] text-[#0071e3] mb-2">Open-source code</dt>
+                                <dd class="text-sm sm:text-base leading-relaxed text-[#d1d1d6]">
+                                    <a href="https://github.com/project-SIMPLE" class="text-[#69b7ff] underline underline-offset-4 hover:text-white">github.com/project-SIMPLE</a>
+                                </dd>
+                            </div>
+                        </dl>
+                    </aside>
+                </div>
+
+                <div class="border-t border-white/[0.08] bg-[#1c1c1e]/40">
+                    <div class="grid sm:grid-cols-3">
+                        <div class="p-5 sm:p-6 border-b sm:border-b-0 sm:border-r border-white/[0.08]">
+                            <p class="text-3xl sm:text-4xl font-bold tracking-tight text-[#f5f5f7]">380</p>
+                            <p class="text-xs sm:text-sm text-[#86868b] mt-2 leading-relaxed">Students reached at Hakkeo School Science Fair, 29 May 2026</p>
+                        </div>
+                        <div class="p-5 sm:p-6 border-b sm:border-b-0 sm:border-r border-white/[0.08]">
+                            <p class="text-3xl sm:text-4xl font-bold tracking-tight text-[#f5f5f7]">89%</p>
+                            <p class="text-xs sm:text-sm text-[#86868b] mt-2 leading-relaxed">Reported better knowledge of the Aedes life cycle</p>
+                        </div>
+                        <div class="p-5 sm:p-6">
+                            <p class="text-3xl sm:text-4xl font-bold tracking-tight text-[#f5f5f7]">96%</p>
+                            <p class="text-xs sm:text-sm text-[#86868b] mt-2 leading-relaxed">Said they wanted to play again</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <script src="../../ui-utils.js"></script>
+</body>
+</html>

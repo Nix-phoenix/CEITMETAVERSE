@@ -28,7 +28,7 @@
 <body class="bg-black text-[#f5f5f7] min-h-screen">
     
     <!-- Navigation -->
-    <nav class="w-full nav-blur bg-black/80 border-b border-white/[0.06] px-6 h-14 flex items-center justify-between sticky top-0 z-40">
+    <nav class="w-full nav-blur bg-black/80 border-b border-white/[0.06] px-6 h-16 flex items-center justify-between sticky top-0 z-40">
         <div class="flex items-center gap-8">
             <a href="HomePage.html" class="hover:opacity-75 transition-opacity duration-200">
                 <div class="hidden sm:block">
@@ -36,14 +36,16 @@
                 </div>
                 <span class="text-sm font-semibold sm:hidden">CMG</span>
             </a>
-            <div class="hidden md:flex items-center gap-6">
-                <a href="HomePage.html" class="text-sm font-medium text-[#86868b] hover:text-[#f5f5f7] transition-colors">Home</a>
-                <a href="Catagory.html" class="text-sm font-medium text-[#86868b] hover:text-[#f5f5f7] transition-colors">Catalog</a>
-                <a href="About.html" class="text-sm font-medium text-[#86868b] hover:text-[#f5f5f7] transition-colors">About</a>
-                <a href="Profile.html" class="text-sm font-medium text-[#f5f5f7]">Profile</a>
+            <div class="hidden md:flex items-center gap-8">
+                <a href="HomePage.html" class="text-base font-medium text-[#86868b] hover:text-[#f5f5f7] transition-colors">Home</a>
+                <a href="Catagory.html" class="text-base font-medium text-[#86868b] hover:text-[#f5f5f7] transition-colors">Catalog</a>
+                <a href="About.html" class="text-base font-medium text-[#86868b] hover:text-[#f5f5f7] transition-colors">About</a>
+                <a href="ProjectPages/About-Project.html" class="text-base font-medium text-[#86868b] hover:text-[#f5f5f7] transition-colors">Projects</a>
+                <a href="ProjectPages/News.html" class="text-base font-medium text-[#86868b] hover:text-[#f5f5f7] transition-colors">News</a>
+                <a href="Profile.html" class="text-base font-medium text-[#f5f5f7]">Profile</a>
             </div>
         </div>
-        <a href="Profile.html" class="flex items-center gap-1.5 text-sm text-[#86868b] hover:text-[#f5f5f7] transition-colors">
+        <a href="Profile.html" class="flex items-center gap-1.5 text-base text-[#86868b] hover:text-[#f5f5f7] transition-colors">
             Ã¢â€ Â Back to Profile
         </a>
     </nav>
@@ -419,14 +421,12 @@
                 const userId = sessionStorage.getItem('userId');
                 const result = await apiCall(API_ENDPOINTS.userPicture(userId), {
                     method: 'PUT',
-                    headers: {
-                        'Authorization': `Bearer ${sessionStorage.getItem('authToken')}`
-                    },
-                    body: formData
+                    body: formData,
+                    isForm: true
                 });
 
-                if (result.success) {
-                    const data = result.data;
+                if (result && result.picturePath) {
+                    const data = result;
                     localStorage.setItem('profilePicture', data.picturePath);
                     
                     pictureMessage.textContent = 'Ã¢Å“â€¦ Profile picture updated successfully!';
@@ -449,7 +449,7 @@
                 pictureMessage.classList.remove('hidden');
             } catch (err) {
                 console.error(err);
-                pictureMessage.textContent = 'Ã¢ÂÅ’ Connection error. Make sure server is running.';
+                pictureMessage.textContent = 'Ã¢ÂÅ’ ' + (err.data?.error || 'Connection error. Make sure server is running.');
                 pictureMessage.className = 'bg-red-900 border border-red-600 text-red-200 px-4 py-3 rounded-lg';
                 pictureMessage.classList.remove('hidden');
             }
@@ -474,14 +474,12 @@
             try {
                 const result = await apiCall(API_ENDPOINTS.userProfile(userId), {
                     method: 'PUT',
-                    headers: {
-                        'Authorization': `Bearer ${sessionStorage.getItem('authToken')}`
-                    },
-                    body: JSON.stringify({ fullName, bio })
+                    body: { fullName, bio }
                 });
 
-                if (result.success) {
+                if (result && result.user) {
                     sessionStorage.setItem('fullName', fullName);
+                    sessionStorage.setItem('userBio', bio);
                     profileMessage.textContent = 'Ã¢Å“â€¦ Profile updated successfully!';
                     profileMessage.className = 'bg-green-900 border border-green-600 text-green-200 px-4 py-3 rounded-lg';
                 } else {
@@ -491,7 +489,7 @@
                 profileMessage.classList.remove('hidden');
             } catch (err) {
                 console.error(err);
-                profileMessage.textContent = 'Ã¢ÂÅ’ Connection error';
+                profileMessage.textContent = 'Ã¢ÂÅ’ ' + (err.data?.error || 'Connection error');
                 profileMessage.className = 'bg-red-900 border border-red-600 text-red-200 px-4 py-3 rounded-lg';
                 profileMessage.classList.remove('hidden');
             }
@@ -521,8 +519,8 @@
                 return;
             }
 
-            if (newPassword.length < 6) {
-                passwordMessage.textContent = 'Ã¢ÂÅ’ Password must be at least 6 characters';
+            if (newPassword.length < 8) {
+                passwordMessage.textContent = 'Ã¢ÂÅ’ Password must be at least 8 characters';
                 passwordMessage.className = 'bg-red-900 border border-red-600 text-red-200 px-4 py-3 rounded-lg';
                 passwordMessage.classList.remove('hidden');
                 return;
@@ -531,15 +529,14 @@
             try {
                 const result = await apiCall(API_ENDPOINTS.userPassword(userId), {
                     method: 'PUT',
-                    headers: {
-                        'Authorization': `Bearer ${sessionStorage.getItem('authToken')}`
-                    },
-                    body: JSON.stringify({ currentPassword, newPassword })
+                    body: { currentPassword, newPassword }
                 });
 
-                const data = result.data || {};
+                const data = result || {};
 
-                if (result.success) {
+                if (result && result.message) {
+                    // Older tokens stop working after a password change.
+                    updateAuthToken(result.token);
                     passwordMessage.textContent = 'Ã¢Å“â€¦ Password updated successfully!';
                     passwordMessage.className = 'bg-green-900 border border-green-600 text-green-200 px-4 py-3 rounded-lg';
                     document.getElementById('passwordForm').reset();
@@ -550,7 +547,7 @@
                 passwordMessage.classList.remove('hidden');
             } catch (err) {
                 console.error(err);
-                passwordMessage.textContent = 'Ã¢ÂÅ’ Connection error';
+                passwordMessage.textContent = 'Ã¢ÂÅ’ ' + (err.data?.error || 'Connection error');
                 passwordMessage.className = 'bg-red-900 border border-red-600 text-red-200 px-4 py-3 rounded-lg';
                 passwordMessage.classList.remove('hidden');
             }

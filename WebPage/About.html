@@ -9,7 +9,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <title>CEIT METAVERSE AND GAME</title>
     
-    <!-- Import Map to resolve Three.js ES Modules properly -->
+    <!-- Import map for the Three.js ES modules used by the interactive hero -->
     <script type="importmap">
     {
         "imports": {
@@ -21,7 +21,6 @@
 
     <style>
         body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
-        * { scrollbar-width: thin; scrollbar-color: #2c2c2e #111; }
         ::-webkit-scrollbar { width: 5px; }
         ::-webkit-scrollbar-track { background: #111; }
         ::-webkit-scrollbar-thumb { background: #3a3a3c; border-radius: 4px; }
@@ -29,21 +28,38 @@
         .btn-primary { background: #0071e3; transition: background 0.2s ease, transform 0.1s ease; }
         .btn-primary:hover { background: #0077ed; }
         .btn-primary:active { transform: scale(0.98); }
+        .about-card {
+            background: linear-gradient(145deg, rgba(28, 28, 30, 0.86), rgba(17, 24, 32, 0.76));
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.025);
+        }
+        .about-panel {
+            background: linear-gradient(145deg, rgba(17, 24, 32, 0.92), rgba(10, 13, 18, 0.9));
+            box-shadow: 0 24px 70px rgba(0, 0, 0, 0.24), inset 0 1px 0 rgba(255,255,255,0.035);
+        }
+        .about-canvas {
+            background:
+                radial-gradient(ellipse at 50% 45%, rgba(0, 113, 227, 0.14), transparent 58%),
+                linear-gradient(160deg, #111820, #07090d 78%);
+        }
+        .about-action { transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease; }
+        .about-action:hover { transform: translateY(-1px); }
     </style>
 </head>
 <body class="bg-black text-[#f5f5f7] flex flex-col min-h-screen">
 
 <!-- Navigation -->
-<nav class="w-full nav-blur bg-black/80 border-b border-white/[0.06] px-6 h-14 flex items-center justify-between sticky top-0 z-40">
+<nav class="w-full nav-blur bg-black/80 border-b border-white/[0.06] px-6 h-16 flex items-center justify-between sticky top-0 z-40">
     <div class="flex items-center gap-8">
         <a href="HomePage.html" class="hover:opacity-75 transition-opacity duration-200 flex items-center gap-2">
             <img src="../Image/logo.png" alt="CEIT" class="h-7 w-auto hidden sm:block" onerror="this.onerror=null; this.src='https://via.placeholder.com/100x30/1c1c1e/ffffff?text=CEIT+META';" />
             <span class="text-sm font-semibold sm:hidden tracking-wider text-[#0071e3]">CMG</span>
         </a>
-        <div class="hidden md:flex items-center gap-6">
-            <a href="HomePage.html" class="text-sm font-medium text-[#86868b] hover:text-[#f5f5f7] transition-colors duration-150">Home</a>
-            <a href="Catagory.html" class="text-sm font-medium text-[#86868b] hover:text-[#f5f5f7] transition-colors duration-150">Catalog</a>
-            <a href="About.html" class="text-sm font-medium text-[#f5f5f7] border-b-2 border-[#0071e3] pb-1">About</a>
+        <div class="hidden md:flex items-center gap-8">
+            <a href="HomePage.html" class="text-base font-medium text-[#86868b] hover:text-[#f5f5f7] transition-colors duration-150">Home</a>
+            <a href="Catagory.html" class="text-base font-medium text-[#86868b] hover:text-[#f5f5f7] transition-colors duration-150">Catalog</a>
+            <a href="About.html" class="text-base font-medium text-[#f5f5f7] border-b-2 border-[#0071e3] pb-1">About</a>
+            <a href="ProjectPages/About-Project.html" class="text-base font-medium text-[#86868b] hover:text-[#f5f5f7] transition-colors duration-150">Projects</a>
+            <a href="ProjectPages/News.html" class="text-base font-medium text-[#86868b] hover:text-[#f5f5f7] transition-colors duration-150">News</a>
         </div>
     </div>
     <div class="flex items-center gap-3">
@@ -71,103 +87,424 @@
 
 <!-- Main Content -->
 <main class="flex-1">
-    <!-- Hero Section with Interactive VR 3D Canvas -->
-    <section class="relative pt-16 pb-20 md:pt-24 md:pb-28 px-6 overflow-hidden">
+    <section class="relative border-b border-white/[0.06] px-6 pt-14 pb-16 sm:pt-16 sm:pb-20 overflow-hidden">
         <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
             <div class="absolute top-0 left-1/4 w-[600px] h-[500px] bg-[#0071e3]/[0.15] rounded-full blur-[140px]"></div>
             <div class="absolute bottom-0 right-10 w-[400px] h-[400px] bg-[#00ffcc]/[0.08] rounded-full blur-[120px]"></div>
         </div>
 
-        <div class="relative z-10 max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            
-            <!-- Exact Text Content from Image -->
-            <div class="lg:col-span-7 text-left">
-                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0071e3]/10 border border-[#0071e3]/30 text-[#0071e3] text-xs font-semibold tracking-wider uppercase mb-6">
-                    <span class="w-2 h-2 rounded-full bg-[#0071e3] animate-pulse"></span>
-                    About Our Community
-                </div>
-                
-                <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight leading-[1.08] text-[#f5f5f7] mb-8">
-                    CEIT Metaverse <br />
-                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#0071e3] to-[#00ffcc]">
-                        and Game
-                    </span>
-                </h1>
-                
-                <div class="text-[16px] md:text-[18px] text-[#86868b] mb-8 leading-relaxed space-y-4 font-normal">
-                    <p>
-                        It is an official creative community within the <strong class="text-[#f5f5f7] font-semibold">Computer Engineering and Information Technology</strong> program. Our group serves as a dynamic hub that connects talented individuals who enjoy and are deeply passionate about building next-generation games.
-                    </p>
-                    <p>
-                        Whether creating immersive 2D side-scrollers, complex 3D worlds, or cutting-edge Virtual Reality (VR) experiences—as well as high-quality 3D models and digital art—our members push the boundaries of interactive technology together.
-                    </p>
-                </div>
+        <div class="relative z-10 max-w-6xl mx-auto">
+            <div class="max-w-4xl">
+                <p class="text-xs font-semibold tracking-[0.16em] uppercase text-[#0071e3] mb-4">About the team</p>
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-[-0.055em] leading-[1.02] text-[#f5f5f7]">About us</h1>
+                <p class="mt-5 max-w-3xl text-base sm:text-lg lg:text-xl leading-relaxed text-[#a1a1a6]">
+                    One of eight student groups in the Department of Computer Engineering and Information Technology (CEIT), led by Prof. Khamxay Leevangtou, Head of the Metaverse section.
+                </p>
             </div>
 
-            <!-- 3D Interactive VR Canvas Container -->
-            <div class="lg:col-span-5 relative w-full h-[360px] sm:h-[450px] lg:h-[500px] flex items-center justify-center">
-                <div class="w-full h-full rounded-3xl overflow-hidden border border-white/[0.08] bg-gradient-to-b from-white/[0.04] to-transparent relative shadow-2xl group">
-                    <canvas id="webgl-canvas" class="w-full h-full block cursor-grab active:cursor-grabbing"></canvas>
-                    
-                    <div class="absolute bottom-4 left-1/2 -translate-x-1/2 px-3.5 py-1.5 rounded-full bg-black/70 backdrop-blur-md border border-white/10 text-[11px] text-[#86868b] pointer-events-none flex items-center gap-2 shadow-lg">
-                        <svg class="w-3.5 h-3.5 text-[#00ffcc] animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5M7.188 2.239l.777 2.897M5.136 7.965l-2.898-.777M13.95 4.05l-2.122 2.122m-5.657 5.656l-2.12 2.122"/></svg>
-                        Interact with VR Headset
+            <div class="mt-9 sm:mt-12 grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-stretch">
+                <div class="about-panel lg:col-span-7 rounded-3xl border border-white/[0.08] p-5 sm:p-7 lg:p-8 flex flex-col">
+                    <p class="text-xs font-semibold tracking-[0.15em] uppercase text-[#69b7ff] mb-4">What we believe</p>
+                    <h2 class="max-w-3xl text-2xl sm:text-3xl lg:text-[2.45rem] font-bold tracking-tight leading-[1.18] text-[#f5f5f7]">
+                        The institutions that build Laos's learning tools should be <span class="text-[#f0bd36]">Lao universities</span>, not outside suppliers.
+                    </h2>
+                    <div class="mt-5 max-w-2xl space-y-3 text-sm sm:text-base leading-relaxed text-[#a1a1a6]">
+                        <p>CEIT Metaverse and Game is an official creative community where students turn their interest in technology into practical projects.</p>
+                        <p>We build games, 3D worlds, digital art, and virtual-reality learning experiences together.</p>
+                    </div>
+
+                    <div class="mt-7 border-t border-white/[0.08] pt-5">
+                        <p class="text-xs font-semibold tracking-[0.15em] uppercase text-[#86868b] mb-3">Tools we work with</p>
+                        <ul class="flex flex-wrap gap-2" aria-label="Our technology and tools">
+                            <li class="rounded-lg border border-white/[0.1] bg-black/20 px-3 py-1.5 text-sm text-[#d1d1d6]">Unity</li>
+                            <li class="rounded-lg border border-white/[0.1] bg-black/20 px-3 py-1.5 text-sm text-[#d1d1d6]">Blender</li>
+                            <li class="rounded-lg border border-white/[0.1] bg-black/20 px-3 py-1.5 text-sm text-[#d1d1d6]">GAMA</li>
+                            <li class="rounded-lg border border-white/[0.1] bg-black/20 px-3 py-1.5 text-sm text-[#d1d1d6]">Meta Quest 3</li>
+                            <li class="rounded-lg border border-white/[0.1] bg-black/20 px-3 py-1.5 text-sm text-[#d1d1d6]">WebGL</li>
+                            <li class="rounded-lg border border-white/[0.1] bg-black/20 px-3 py-1.5 text-sm text-[#d1d1d6]">Photon</li>
+                            <li class="rounded-lg border border-white/[0.1] bg-black/20 px-3 py-1.5 text-sm text-[#d1d1d6]">Git + LFS</li>
+                            <li class="rounded-lg border border-white/[0.1] bg-black/20 px-3 py-1.5 text-sm text-[#d1d1d6]">3D scanning</li>
+                            <li class="rounded-lg border border-white/[0.1] bg-black/20 px-3 py-1.5 text-sm text-[#d1d1d6]">AI</li>
+                        </ul>
+                    </div>
+
+                    <div class="mt-auto pt-7 flex flex-wrap gap-3">
+                        <a href="ProjectPages/About-Project.html" class="about-action inline-flex items-center gap-2 rounded-full bg-[#0071e3] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#0077ed]">
+                            Explore projects <span aria-hidden="true">&rarr;</span>
+                        </a>
+                        <a href="ProjectPages/News.html" class="about-action inline-flex items-center gap-2 rounded-full border border-white/[0.12] px-5 py-2.5 text-sm font-semibold text-[#d1d1d6] hover:border-white/25 hover:text-white">
+                            Team news
+                        </a>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5 min-h-[300px] sm:min-h-[380px]">
+                    <div class="relative h-full min-h-[300px] sm:min-h-[380px] rounded-3xl overflow-hidden border border-white/[0.08] about-canvas shadow-2xl shadow-black/40">
+                        <div class="absolute left-5 top-5 z-10 pointer-events-none">
+                            <p class="text-xs font-semibold tracking-[0.15em] uppercase text-[#69b7ff]">Immersive technology</p>
+                            <p class="text-sm text-[#86868b] mt-1">Explore the 3D headset</p>
+                        </div>
+                        <canvas id="webgl-canvas" class="w-full h-full block cursor-grab active:cursor-grabbing" aria-label="Interactive 3D virtual reality headset"></canvas>
+                        <div class="absolute bottom-4 left-1/2 -translate-x-1/2 px-3.5 py-1.5 rounded-full bg-black/70 backdrop-blur-md border border-white/10 text-[11px] text-[#86868b] pointer-events-none flex items-center gap-2 shadow-lg whitespace-nowrap">
+                            <svg class="w-3.5 h-3.5 text-[#00ffcc]" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5M7.188 2.239l.777 2.897M5.136 7.965l-2.898-.777M13.95 4.05l-2.122 2.122m-5.657 5.656l-2.12 2.122"/></svg>
+                            Drag to explore
+                        </div>
                     </div>
                 </div>
             </div>
 
+            <div class="mt-8 sm:mt-10 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">
+                <div>
+                    <p class="text-xs font-semibold tracking-[0.15em] uppercase text-[#0071e3] mb-2">Our direction</p>
+                    <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-[#f5f5f7]">What guides our work</h2>
+                </div>
+            </div>
+            <div class="mt-5 grid grid-cols-1 md:grid-cols-3 gap-4">
+                <article class="about-card rounded-2xl border border-white/[0.08] p-5 sm:p-6 min-h-full">
+                    <p class="text-xs font-semibold tracking-[0.15em] uppercase text-[#69b7ff] mb-3">01 <span class="text-[#f0bd36]">&bull;</span> Mission</p>
+                    <p class="text-sm sm:text-base leading-relaxed text-[#d1d1d6]">
+                        Build immersive learning that is scientifically accurate, works in real Lao classrooms, and runs on equipment schools can obtain.
+                    </p>
+                </article>
+                <article class="about-card rounded-2xl border border-white/[0.08] p-5 sm:p-6 min-h-full">
+                    <p class="text-xs font-semibold tracking-[0.15em] uppercase text-[#69b7ff] mb-3">02 <span class="text-[#f0bd36]">&bull;</span> Vision</p>
+                    <p class="text-sm sm:text-base leading-relaxed text-[#d1d1d6]">
+                        Become the national reference centre for VR, games, and 3D in education in Lao PDR, and a trusted partner for universities across ASEAN.
+                    </p>
+                </article>
+                <article class="about-card rounded-2xl border border-white/[0.08] p-5 sm:p-6 min-h-full">
+                    <p class="text-xs font-semibold tracking-[0.15em] uppercase text-[#69b7ff] mb-3">03 <span class="text-[#f0bd36]">&bull;</span> How we work</p>
+                    <p class="text-sm sm:text-base leading-relaxed text-[#d1d1d6]">
+                        Lecturers lead and students build. Members span four year groups, helping skills stay in the Faculty as students graduate.
+                    </p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="py-16 sm:py-20 border-b border-white/[0.06] relative overflow-hidden bg-black">
+        <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
+            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[400px] bg-[#0071e3]/[0.08] rounded-full blur-[150px]"></div>
+        </div>
+
+        <div class="relative z-10 max-w-6xl mx-auto px-6">
+            <div class="mb-10 sm:mb-12">
+                <div class="flex items-center gap-2 mb-3">
+                    <span class="text-xs font-bold tracking-[0.16em] uppercase text-[#f0bd36]">07</span>
+                    <span class="w-2 h-2 rounded-full bg-[#0071e3]"></span>
+                    <p class="text-xs font-semibold tracking-[0.16em] uppercase text-[#0071e3]">Our Team</p>
+                </div>
+                <h2 class="text-4xl sm:text-5xl font-extrabold tracking-tight text-[#f5f5f7]">Team</h2>
+                <p class="mt-3 text-base sm:text-lg text-[#a1a1a6] max-w-2xl">
+                    Lecturers, developers and 3D artists from first to fourth year.
+                </p>
+            </div>
+
+            <!-- Key Leaders / Advisors Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-12">
+                <div class="about-card rounded-2xl border border-white/[0.08] p-6 flex flex-col justify-between hover:border-[#0071e3]/40 transition-all duration-300">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-[#0071e3]/20 border border-[#0071e3]/40 flex items-center justify-center text-[#69b7ff] font-bold text-base mb-5">
+                            KL
+                        </div>
+                        <h3 class="text-lg font-bold text-[#f5f5f7]">Prof. Khamxay Leevangtou</h3>
+                        <p class="text-xs font-medium text-[#f0bd36] mt-1 mb-3">Team leader · Head of the Metaverse section</p>
+                        <p class="text-xs text-[#86868b] leading-relaxed">Networking and immersive learning</p>
+                    </div>
+                </div>
+
+                <div class="about-card rounded-2xl border border-white/[0.08] p-6 flex flex-col justify-between hover:border-[#0071e3]/40 transition-all duration-300">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-[#0071e3]/20 border border-[#0071e3]/40 flex items-center justify-center text-[#69b7ff] font-bold text-base mb-5">
+                            SP
+                        </div>
+                        <h3 class="text-lg font-bold text-[#f5f5f7]">Prof. Sanouphab Phomkeona</h3>
+                        <p class="text-xs font-medium text-[#69b7ff] mt-1">Advisor</p>
+                    </div>
+                </div>
+
+                <div class="about-card rounded-2xl border border-white/[0.08] p-6 flex flex-col justify-between hover:border-[#0071e3]/40 transition-all duration-300">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-[#0071e3]/20 border border-[#0071e3]/40 flex items-center justify-center text-[#69b7ff] font-bold text-base mb-5">
+                            LK
+                        </div>
+                        <h3 class="text-lg font-bold text-[#f5f5f7]">Ms. Latthida Khomsonerasinh</h3>
+                        <p class="text-xs font-medium text-[#69b7ff] mt-1">Project manager</p>
+                    </div>
+                </div>
+
+                <div class="about-card rounded-2xl border border-white/[0.08] p-6 flex flex-col justify-between hover:border-[#0071e3]/40 transition-all duration-300">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-[#0071e3]/20 border border-[#0071e3]/40 flex items-center justify-center text-[#69b7ff] font-bold text-base mb-5">
+                            SV
+                        </div>
+                        <h3 class="text-lg font-bold text-[#f5f5f7]">Mr. Soukxaysana Vonglomdeng</h3>
+                        <p class="text-xs font-medium text-[#69b7ff] mt-1">GAMA developer</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Student Departments Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 pt-4">
+                <!-- Column 1: Unity & Software Dev -->
+                <div class="about-panel rounded-2xl border border-white/[0.08] p-6 flex flex-col">
+                    <div class="pb-4 border-b border-white/[0.08] mb-4">
+                        <h4 class="text-xs font-semibold tracking-[0.15em] uppercase text-[#69b7ff]">Unity &amp; Software Development</h4>
+                    </div>
+                    <ul class="space-y-3.5 divide-y divide-white/[0.04]">
+                        <li class="pt-2.5 first:pt-0 flex items-center justify-between">
+                            <span class="text-sm font-medium text-[#f5f5f7]">Voraved Voraboud</span>
+                            <span class="text-xs font-mono text-[#86868b] bg-white/[0.04] px-2 py-0.5 rounded border border-white/[0.06]">Unity · 3IT1</span>
+                        </li>
+                        <li class="pt-2.5 flex items-center justify-between">
+                            <span class="text-sm font-medium text-[#f5f5f7]">Phonethavixay Siladuangleth</span>
+                            <span class="text-xs font-mono text-[#86868b] bg-white/[0.04] px-2 py-0.5 rounded border border-white/[0.06]">Unity · 3COM1</span>
+                        </li>
+                        <li class="pt-2.5 flex items-center justify-between">
+                            <span class="text-sm font-medium text-[#f5f5f7]">Khamsavanh Vanvilay</span>
+                            <span class="text-xs font-mono text-[#86868b] bg-white/[0.04] px-2 py-0.5 rounded border border-white/[0.06]">Full stack · 3COM2</span>
+                        </li>
+                        <li class="pt-2.5 flex items-center justify-between">
+                            <span class="text-sm font-medium text-[#f5f5f7]">DeeDo Inthilath</span>
+                            <span class="text-xs font-mono text-[#86868b] bg-white/[0.04] px-2 py-0.5 rounded border border-white/[0.06]">Unity + 3D · 2T1</span>
+                        </li>
+                        <li class="pt-2.5 flex items-center justify-between">
+                            <span class="text-sm font-medium text-[#f5f5f7]">Kengkue Lee</span>
+                            <span class="text-xs font-mono text-[#86868b] bg-white/[0.04] px-2 py-0.5 rounded border border-white/[0.06]">Unity + 3D · 2COM2</span>
+                        </li>
+                        <li class="pt-2.5 flex items-center justify-between">
+                            <span class="text-sm font-medium text-[#f5f5f7]">Phornpaserd Sengchanpehng</span>
+                            <span class="text-xs font-mono text-[#86868b] bg-white/[0.04] px-2 py-0.5 rounded border border-white/[0.06]">Unity · 1IT2</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Column 2: 3D Modelling -->
+                <div class="about-panel rounded-2xl border border-white/[0.08] p-6 flex flex-col">
+                    <div class="pb-4 border-b border-white/[0.08] mb-4">
+                        <h4 class="text-xs font-semibold tracking-[0.15em] uppercase text-[#69b7ff]">3D Modelling</h4>
+                    </div>
+                    <ul class="space-y-3.5 divide-y divide-white/[0.04]">
+                        <li class="pt-2.5 first:pt-0 flex items-center justify-between">
+                            <span class="text-sm font-medium text-[#f5f5f7]">Khanthalee Seevilay</span>
+                            <span class="text-xs font-mono text-[#f0bd36] bg-[#f0bd36]/[0.08] px-2 py-0.5 rounded border border-[#f0bd36]/20">3D lead</span>
+                        </li>
+                        <li class="pt-2.5 flex items-center justify-between">
+                            <span class="text-sm font-medium text-[#f5f5f7]">Lthsamee Inthapattha</span>
+                            <span class="text-xs font-mono text-[#86868b] bg-white/[0.04] px-2 py-0.5 rounded border border-white/[0.06]">3D · 4IT3</span>
+                        </li>
+                        <li class="pt-2.5 flex items-center justify-between">
+                            <span class="text-sm font-medium text-[#f5f5f7]">Vathsana Xanavongxay</span>
+                            <span class="text-xs font-mono text-[#86868b] bg-white/[0.04] px-2 py-0.5 rounded border border-white/[0.06]">3D + graphics · 4IT3</span>
+                        </li>
+                        <li class="pt-2.5 flex items-center justify-between">
+                            <span class="text-sm font-medium text-[#f5f5f7]">Souphaphong Vivitthaxay</span>
+                            <span class="text-xs font-mono text-[#86868b] bg-white/[0.04] px-2 py-0.5 rounded border border-white/[0.06]">3D · 3IT2</span>
+                        </li>
+                        <li class="pt-2.5 flex items-center justify-between">
+                            <span class="text-sm font-medium text-[#f5f5f7]">Sopha Sorphapmixay</span>
+                            <span class="text-xs font-mono text-[#86868b] bg-white/[0.04] px-2 py-0.5 rounded border border-white/[0.06]">3D · 3IT1</span>
+                        </li>
+                        <li class="pt-2.5 flex items-center justify-between">
+                            <span class="text-sm font-medium text-[#f5f5f7]">Natipat Panyanuvong</span>
+                            <span class="text-xs font-mono text-[#86868b] bg-white/[0.04] px-2 py-0.5 rounded border border-white/[0.06]">3D · 2IT1</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Column 3: 2D / 3D Art -->
+                <div class="about-panel rounded-2xl border border-white/[0.08] p-6 flex flex-col">
+                    <div class="pb-4 border-b border-white/[0.08] mb-4">
+                        <h4 class="text-xs font-semibold tracking-[0.15em] uppercase text-[#69b7ff]">2D / 3D Art</h4>
+                    </div>
+                    <ul class="space-y-3.5 divide-y divide-white/[0.04]">
+                        <li class="pt-2.5 first:pt-0 flex items-center justify-between">
+                            <span class="text-sm font-medium text-[#f5f5f7]">Annyta Manyvong</span>
+                            <span class="text-xs font-mono text-[#86868b] bg-white/[0.04] px-2 py-0.5 rounded border border-white/[0.06]">2D/3D · 3IT2</span>
+                        </li>
+                        <li class="pt-2.5 flex items-center justify-between">
+                            <span class="text-sm font-medium text-[#f5f5f7]">Panita Phimmasone</span>
+                            <span class="text-xs font-mono text-[#86868b] bg-white/[0.04] px-2 py-0.5 rounded border border-white/[0.06]">2D/3D · 3IT1</span>
+                        </li>
+                        <li class="pt-2.5 flex items-center justify-between">
+                            <span class="text-sm font-medium text-[#f5f5f7]">Kong Lee</span>
+                            <span class="text-xs font-mono text-[#86868b] bg-white/[0.04] px-2 py-0.5 rounded border border-white/[0.06]">2D/3D · 1IT2</span>
+                        </li>
+                        <li class="pt-2.5 flex items-center justify-between">
+                            <span class="text-sm font-medium text-[#f5f5f7]">Nouchilee Leevatou</span>
+                            <span class="text-xs font-mono text-[#86868b] bg-white/[0.04] px-2 py-0.5 rounded border border-white/[0.06]">2D/3D</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Partners Section -->
+    <section class="py-16 sm:py-20 border-b border-white/[0.06] relative overflow-hidden bg-black/60">
+        <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
+            <div class="absolute bottom-0 right-1/4 w-[500px] h-[350px] bg-[#00ffcc]/[0.05] rounded-full blur-[140px]"></div>
+        </div>
+
+        <div class="relative z-10 max-w-6xl mx-auto px-6">
+            <!-- Section Header -->
+            <div class="mb-10 sm:mb-12">
+                <div class="flex items-center gap-2 mb-3">
+                    <span class="text-xs font-bold tracking-[0.16em] uppercase text-[#f0bd36]">08</span>
+                    <span class="w-2 h-2 rounded-full bg-[#0071e3]"></span>
+                    <p class="text-xs font-semibold tracking-[0.16em] uppercase text-[#0071e3]">Collaborations</p>
+                </div>
+                <h2 class="text-4xl sm:text-5xl font-extrabold tracking-tight text-[#f5f5f7]">Partners</h2>
+                <p class="mt-3 text-base sm:text-lg text-[#a1a1a6] max-w-2xl">
+                    Who we work with, and how.
+                </p>
+            </div>
+
+            <!-- Partners Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-10">
+                
+                <!-- Category 1: Programme and Funding -->
+                <div class="about-panel rounded-2xl border border-white/[0.08] p-6 sm:p-7">
+                    <h3 class="text-xs font-semibold tracking-[0.15em] uppercase text-[#f0bd36] mb-6 pb-3 border-b border-white/[0.08]">
+                        Programme and Funding
+                    </h3>
+                    <div class="space-y-6">
+                        <div>
+                            <h4 class="text-base font-bold text-[#f5f5f7]">SIMPLE project</h4>
+                            <p class="text-sm text-[#86868b] mt-1">Co-funded by the European Union · NDICI ASIA/2022/438-619</p>
+                        </div>
+                        <div class="border-t border-white/[0.05] pt-5">
+                            <h4 class="text-base font-bold text-[#f5f5f7]">IRD — Institut de Recherche pour le Développement</h4>
+                            <p class="text-sm text-[#86868b] mt-1">Lead of SIMPLE; trainers for the development camp</p>
+                        </div>
+                        <div class="border-t border-white/[0.05] pt-5">
+                            <h4 class="text-base font-bold text-[#f5f5f7]">BeDev Consulting</h4>
+                            <p class="text-sm text-[#86868b] mt-1">Implementing partner for AEDES in Lao PDR</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Category 2: Government and Science -->
+                <div class="about-panel rounded-2xl border border-white/[0.08] p-6 sm:p-7">
+                    <h3 class="text-xs font-semibold tracking-[0.15em] uppercase text-[#f0bd36] mb-6 pb-3 border-b border-white/[0.08]">
+                        Government and Science
+                    </h3>
+                    <div class="space-y-6">
+                        <div>
+                            <h4 class="text-base font-bold text-[#f5f5f7]">Ministry of Health — CMPE</h4>
+                            <p class="text-sm text-[#86868b] mt-1">Scientific validation of AEDES content</p>
+                        </div>
+                        <div class="border-t border-white/[0.05] pt-5">
+                            <h4 class="text-base font-bold text-[#f5f5f7]">Ministry of Education and Sports</h4>
+                            <p class="text-sm text-[#86868b] mt-1">AEDES shown at the AMMST-22 Lao Side Event</p>
+                        </div>
+                        <div class="border-t border-white/[0.05] pt-5">
+                            <h4 class="text-base font-bold text-[#f5f5f7]">Dr Sébastien Marcombe</h4>
+                            <p class="text-sm text-[#86868b] mt-1">Medical entomologist, scientific reviewer</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Category 3: Universities in the Region -->
+                <div class="about-panel rounded-2xl border border-white/[0.08] p-6 sm:p-7">
+                    <h3 class="text-xs font-semibold tracking-[0.15em] uppercase text-[#f0bd36] mb-6 pb-3 border-b border-white/[0.08]">
+                        Universities in the Region
+                    </h3>
+                    <div class="space-y-6">
+                        <div>
+                            <h4 class="text-base font-bold text-[#f5f5f7]">Khon Kaen University, Thailand</h4>
+                            <p class="text-sm text-[#86868b] mt-1">NUOL team as lead instructors for KKU Metaverse</p>
+                        </div>
+                        <div class="border-t border-white/[0.05] pt-5">
+                            <h4 class="text-base font-bold text-[#f5f5f7]">Can Tho University · CADT · NSTDA/BIOTEC</h4>
+                            <p class="text-sm text-[#86868b] mt-1">SIMPLE country partners in Viet Nam, Cambodia, Thailand</p>
+                        </div>
+                        <div class="border-t border-white/[0.05] pt-5">
+                            <h4 class="text-base font-bold text-[#f5f5f7]">UP Open University, Philippines</h4>
+                            <p class="text-sm text-[#86868b] mt-1">World Immersive Learning Lab 2026</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Category 4: Schools and Organisations -->
+                <div class="about-panel rounded-2xl border border-white/[0.08] p-6 sm:p-7">
+                    <h3 class="text-xs font-semibold tracking-[0.15em] uppercase text-[#f0bd36] mb-6 pb-3 border-b border-white/[0.08]">
+                        Schools and Organisations
+                    </h3>
+                    <div class="space-y-6">
+                        <div>
+                            <h4 class="text-base font-bold text-[#f5f5f7]">Hakkeo School</h4>
+                            <p class="text-sm text-[#86868b] mt-1">Pedagogical partner, first full-school implementation</p>
+                        </div>
+                        <div class="border-t border-white/[0.05] pt-5">
+                            <h4 class="text-base font-bold text-[#f5f5f7]">World Mosquito Program · Save the Children</h4>
+                            <p class="text-sm text-[#86868b] mt-1">Trialled Module 1, May 2026</p>
+                        </div>
+                        <div class="border-t border-white/[0.05] pt-5">
+                            <h4 class="text-base font-bold text-[#f5f5f7]">SCP</h4>
+                            <p class="text-sm text-[#86868b] mt-1">Partner on the waste separation game</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
         </div>
     </section>
 
     <!-- News Metaverse / Projects Section -->
-    <section class="py-16 border-y border-white/[0.06] bg-black relative">
+    <section class="py-16 sm:py-20 border-b border-white/[0.06] bg-[#080b10] relative">
         <div class="max-w-6xl mx-auto px-6">
-            <div class="mb-10 text-left">
-                <p class="text-xs font-semibold tracking-widest text-[#0071e3] uppercase mb-2">Highlights of CEIT Metaverse and Gaming</p>
-                <h2 class="text-3xl sm:text-4xl font-extrabold text-[#f5f5f7] tracking-tight">CEIT Metaverse and Gaming NEWS</h2>
+            <div class="mb-8 sm:mb-10 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+                <div>
+                    <p class="text-xs font-semibold tracking-[0.15em] text-[#0071e3] uppercase mb-2">From our community</p>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-[#f5f5f7] tracking-tight">News &amp; highlights</h2>
+                </div>
+                <a href="ProjectPages/News.html" class="inline-flex items-center gap-2 text-sm font-semibold text-[#69b7ff] hover:text-white transition-colors">
+                    All news and activities <span aria-hidden="true">&rarr;</span>
+                </a>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-<!-- Card 1 -->
-<div class="bg-[#1c1c1e] rounded-2xl overflow-hidden border border-white/[0.08] shadow-xl flex flex-col group hover:border-[#0071e3]/50 transition-all duration-300">
-    <div class="relative h-48 w-full overflow-hidden">
-        <img src="../Image/PagenewPhoto/kku.jpg" alt="KKU Metaverse Collaboration" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1592478411213-6153e4ebc07d?auto=format&fit=crop&w=800&q=80';" />
-    </div>
-    <div class="p-5 flex-1 flex flex-col justify-between">
-        <div>
-            <div class="flex items-center justify-between mb-1">
-                <span class="text-xs font-semibold text-[#0071e3] tracking-wider uppercase block">Partnership</span>
+                <!-- Card 1 -->
+                <div class="bg-[#1c1c1e] rounded-2xl overflow-hidden border border-white/[0.08] shadow-xl flex flex-col group hover:border-[#0071e3]/50 transition-all duration-300">
+                    <div class="relative h-48 w-full overflow-hidden">
+                        <img src="../Image/PagenewPhoto/kku.jpg" alt="KKU Metaverse Collaboration" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1592478411213-6153e4ebc07d?auto=format&fit=crop&w=800&q=80';" />
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-1">
+                                <span class="text-xs font-semibold text-[#0071e3] tracking-wider uppercase block">Partnership</span>
+                            </div>
+                            <h3 class="text-lg font-bold text-[#f5f5f7] mb-2 group-hover:text-[#0071e3] transition-colors line-clamp-1">
+                                CEIT Metaverse Collaborates with Khon Kaen University
+                            </h3>
+                            <p class="text-[#86868b] text-sm leading-relaxed mb-6 line-clamp-3">
+                                Professors and students from CEIT collaborated with Khon Kaen University to develop the KKU Metaverse virtual environment designed to welcome new incoming students...
+                            </p>
+                        </div>
+                        <a href="./New-Pages/PageCard1.html" class="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0071e3] hover:text-[#3399ff] transition-colors">Read More &rarr;</a>
+                    </div>
+                </div>
 
-            </div>
-            <h3 class="text-lg font-bold text-[#f5f5f7] mb-2 group-hover:text-[#0071e3] transition-colors line-clamp-1">
-                CEIT Metaverse Collaborates with Khon Kaen University
-            </h3>
-            <p class="text-[#86868b] text-sm leading-relaxed mb-6 line-clamp-3">
-                Professors and students from CEIT collaborated with Khon Kaen University to develop the KKU Metaverse virtual environment designed to welcome new incoming students...
-            </p>
-        </div>
-        <a href="./New-Pages/PageCard1.html" class="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0071e3] hover:text-[#3399ff] transition-colors">Read More &rarr;</a>
-    </div>
-</div>
-
-             <!-- Card 2 -->
-<div class="bg-[#1c1c1e] rounded-2xl overflow-hidden border border-white/[0.08] shadow-xl flex flex-col group hover:border-[#0071e3]/50 transition-all duration-300">
-    <div class="relative h-48 w-full overflow-hidden">
-        <img src="../Image/PagenewPhoto/workshop.jpg" alt="CEIT Metaverse Internship Workshop" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-    </div>
-    <div class="p-5 flex-1 flex flex-col justify-between">
-        <div>
-            <span class="text-xs font-semibold text-[#0071e3] tracking-wider uppercase mb-1 block">Internship Highlights</span>
-            <h3 class="text-lg font-bold text-[#f5f5f7] mb-2 group-hover:text-[#0071e3] transition-colors line-clamp-1">
-                CEIT Metaverse Internship Program: Blender &amp; Unity
-            </h3>
-            <p class="text-[#86868b] text-sm leading-relaxed mb-6 line-clamp-3">
-                A look back at our 2-week internship (May 23–24 &amp; 30–31, 2026) mastering 3D modeling in Blender and interactive spatial environments in Unity...
-            </p>
-        </div>
-        <a href="./New-Pages/PageCard2.html" class="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0071e3] hover:text-[#3399ff] transition-colors">Read More &rarr;</a>
-    </div>
-</div>
+                <!-- Card 2 -->
+                <div class="bg-[#1c1c1e] rounded-2xl overflow-hidden border border-white/[0.08] shadow-xl flex flex-col group hover:border-[#0071e3]/50 transition-all duration-300">
+                    <div class="relative h-48 w-full overflow-hidden">
+                        <img src="../Image/PagenewPhoto/workshop.jpg" alt="CEIT Metaverse Internship Workshop" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                            <span class="text-xs font-semibold text-[#0071e3] tracking-wider uppercase mb-1 block">Internship Highlights</span>
+                            <h3 class="text-lg font-bold text-[#f5f5f7] mb-2 group-hover:text-[#0071e3] transition-colors line-clamp-1">
+                                CEIT Metaverse Internship Program: Blender &amp; Unity
+                            </h3>
+                            <p class="text-[#86868b] text-sm leading-relaxed mb-6 line-clamp-3">
+                                A look back at our 2-week internship (May 23–24 &amp; 30–31, 2026) mastering 3D modeling in Blender and interactive spatial environments in Unity...
+                            </p>
+                        </div>
+                        <a href="./New-Pages/PageCard2.html" class="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0071e3] hover:text-[#3399ff] transition-colors">Read More &rarr;</a>
+                    </div>
+                </div>
 
                 <!-- Card 3 -->
                 <div class="bg-[#1c1c1e] rounded-2xl overflow-hidden border border-white/[0.08] shadow-xl flex flex-col group hover:border-[#0071e3]/50 transition-all duration-300">
@@ -175,9 +512,15 @@
                         <img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=800&q=80" alt="Network Survey" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                     </div>
                     <div class="p-5 flex-1 flex flex-col justify-between">
-                        <p class="text-[#86868b] text-sm leading-relaxed mb-6 line-clamp-3">
-                            Mitr Lao Sugar verified LoRaWAN connectivity across thousands of hectares in Savannakhet Province...
-                        </p>
+                        <div>
+                            <span class="text-xs font-semibold text-[#0071e3] tracking-wider uppercase mb-1 block">IoT &amp; Research</span>
+                            <h3 class="text-lg font-bold text-[#f5f5f7] mb-2 group-hover:text-[#0071e3] transition-colors line-clamp-1">
+                                LoRaWAN Network Deployment in Savannakhet
+                            </h3>
+                            <p class="text-[#86868b] text-sm leading-relaxed mb-6 line-clamp-3">
+                                Mitr Lao Sugar verified LoRaWAN connectivity across thousands of hectares in Savannakhet Province...
+                            </p>
+                        </div>
                         <a href="./New-Pages/PageCard3.html" class="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0071e3] hover:text-[#3399ff] transition-colors">Read More &rarr;</a>
                     </div>
                 </div>
@@ -219,7 +562,6 @@
     window.addEventListener('load', checkAuth);
 </script>
 
-<!-- Three.js Interactive 3D VR Script -->
 <script type="module">
     import * as THREE from 'three';
     import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
@@ -229,12 +571,11 @@
         if (!canvas) return;
 
         const container = canvas.parentElement;
-
         const scene = new THREE.Scene();
         const camera = new THREE.PerspectiveCamera(45, container.clientWidth / container.clientHeight, 0.1, 1000);
         camera.position.set(0, 1.2, 5.5);
 
-        const renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true });
+        const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
         renderer.setSize(container.clientWidth, container.clientHeight);
         renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 
@@ -248,74 +589,70 @@
         const vrGroup = new THREE.Group();
         scene.add(vrGroup);
 
-        // Headset
         const headsetGroup = new THREE.Group();
         vrGroup.add(headsetGroup);
 
-        const visorGeo = new THREE.BoxGeometry(2.0, 1.1, 1.1);
-        const visorMat = new THREE.MeshStandardMaterial({ color: 0x121214, roughness: 0.3, metalness: 0.8 });
-        const visorMesh = new THREE.Mesh(visorGeo, visorMat);
+        const visorMesh = new THREE.Mesh(
+            new THREE.BoxGeometry(2.0, 1.1, 1.1),
+            new THREE.MeshStandardMaterial({ color: 0x121214, roughness: 0.3, metalness: 0.8 })
+        );
         headsetGroup.add(visorMesh);
 
-        const glassGeo = new THREE.BoxGeometry(1.9, 0.95, 0.1);
-        const glassMat = new THREE.MeshStandardMaterial({ color: 0x0071e3, roughness: 0.1, metalness: 0.9, emissive: 0x0033aa, emissiveIntensity: 0.5 });
-        const glassMesh = new THREE.Mesh(glassGeo, glassMat);
+        const glassMesh = new THREE.Mesh(
+            new THREE.BoxGeometry(1.9, 0.95, 0.1),
+            new THREE.MeshStandardMaterial({ color: 0x0071e3, roughness: 0.1, metalness: 0.9, emissive: 0x0033aa, emissiveIntensity: 0.5 })
+        );
         glassMesh.position.z = 0.53;
         headsetGroup.add(glassMesh);
 
-        const lensGeo = new THREE.SphereGeometry(0.32, 32, 32);
-        const lensMat = new THREE.MeshStandardMaterial({ color: 0x00ffcc, emissive: 0x00ffcc, emissiveIntensity: 0.8, roughness: 0.1 });
-        const leftLens = new THREE.Mesh(lensGeo, lensMat);
-        leftLens.position.set(-0.45, 0, 0.56);
-        leftLens.scale.set(1, 0.8, 0.2);
-        headsetGroup.add(leftLens);
+        const lensMesh = new THREE.Mesh(
+            new THREE.SphereGeometry(0.32, 32, 32),
+            new THREE.MeshStandardMaterial({ color: 0x00ffcc, emissive: 0x00ffcc, emissiveIntensity: 0.8, roughness: 0.1 })
+        );
+        lensMesh.position.set(-0.45, 0, 0.56);
+        lensMesh.scale.set(1, 0.8, 0.2);
+        headsetGroup.add(lensMesh);
 
-        const rightLens = leftLens.clone();
+        const rightLens = lensMesh.clone();
         rightLens.position.set(0.45, 0, 0.56);
         headsetGroup.add(rightLens);
 
-        const strapGeo = new THREE.TorusGeometry(1.05, 0.08, 16, 60);
-        const strapMat = new THREE.MeshStandardMaterial({ color: 0x2c2c2e, roughness: 0.8 });
-        const strapMesh = new THREE.Mesh(strapGeo, strapMat);
+        const strapMesh = new THREE.Mesh(
+            new THREE.TorusGeometry(1.05, 0.08, 16, 60),
+            new THREE.MeshStandardMaterial({ color: 0x2c2c2e, roughness: 0.8 })
+        );
         strapMesh.rotation.x = Math.PI / 2;
         strapMesh.position.z = -0.3;
         headsetGroup.add(strapMesh);
 
-        // Controllers
         function createController(isLeft) {
-            const ctrlGroup = new THREE.Group();
-            const posX = isLeft ? -1.6 : 1.6;
-
-            const handleGeo = new THREE.CylinderGeometry(0.08, 0.06, 0.6, 16);
-            const handleMat = new THREE.MeshStandardMaterial({ color: 0x1c1c1e, roughness: 0.4 });
-            const handle = new THREE.Mesh(handleGeo, handleMat);
+            const controller = new THREE.Group();
+            const handle = new THREE.Mesh(
+                new THREE.CylinderGeometry(0.08, 0.06, 0.6, 16),
+                new THREE.MeshStandardMaterial({ color: 0x1c1c1e, roughness: 0.4 })
+            );
             handle.rotation.x = 0.3;
-            ctrlGroup.add(handle);
+            controller.add(handle);
 
-            const ringGeo = new THREE.TorusGeometry(0.28, 0.03, 16, 32);
-            const ringMat = new THREE.MeshStandardMaterial({ color: 0x00ffcc, emissive: 0x00ffcc, emissiveIntensity: 0.6 });
-            const ring = new THREE.Mesh(ringGeo, ringMat);
+            const ring = new THREE.Mesh(
+                new THREE.TorusGeometry(0.28, 0.03, 16, 32),
+                new THREE.MeshStandardMaterial({ color: 0x00ffcc, emissive: 0x00ffcc, emissiveIntensity: 0.6 })
+            );
             ring.position.set(0, 0.25, 0.15);
             ring.rotation.x = -0.4;
-            ctrlGroup.add(ring);
-
-            ctrlGroup.position.set(posX, -0.6, 0.3);
-            return ctrlGroup;
+            controller.add(ring);
+            controller.position.set(isLeft ? -1.6 : 1.6, -0.6, 0.3);
+            return controller;
         }
 
         const leftController = createController(true);
         const rightController = createController(false);
-        vrGroup.add(leftController);
-        vrGroup.add(rightController);
+        vrGroup.add(leftController, rightController);
 
-        // Ground Grid
         const gridHelper = new THREE.GridHelper(10, 20, 0x0071e3, 0x2c2c2e);
         gridHelper.position.y = -1.6;
         scene.add(gridHelper);
-
-        // Lighting
-        const ambientLight = new THREE.AmbientLight(0xffffff, 0.7);
-        scene.add(ambientLight);
+        scene.add(new THREE.AmbientLight(0xffffff, 0.7));
 
         const cyanLight = new THREE.PointLight(0x00ffcc, 2.5, 10);
         cyanLight.position.set(2, 3, 3);
@@ -325,29 +662,25 @@
         blueLight.position.set(-2, -2, 2);
         scene.add(blueLight);
 
-        let mouseX = 0, mouseY = 0;
-        window.addEventListener('mousemove', (e) => {
-            mouseX = (e.clientX / window.innerWidth - 0.5) * 0.4;
-            mouseY = (e.clientY / window.innerHeight - 0.5) * 0.4;
+        let mouseX = 0;
+        let mouseY = 0;
+        window.addEventListener('mousemove', (event) => {
+            mouseX = (event.clientX / window.innerWidth - 0.5) * 0.4;
+            mouseY = (event.clientY / window.innerHeight - 0.5) * 0.4;
         });
 
-        let clock = new THREE.Clock();
-
+        const clock = new THREE.Clock();
         function animate() {
             requestAnimationFrame(animate);
             const elapsedTime = clock.getElapsedTime();
-
             vrGroup.position.y = Math.sin(elapsedTime * 1.5) * 0.12;
             leftController.position.y = -0.6 + Math.sin(elapsedTime * 2.0) * 0.08;
             rightController.position.y = -0.6 + Math.cos(elapsedTime * 2.0) * 0.08;
-
             vrGroup.rotation.y += (mouseX - vrGroup.rotation.y) * 0.05;
             vrGroup.rotation.x += (mouseY - vrGroup.rotation.x) * 0.05;
-
             controls.update();
             renderer.render(scene, camera);
         }
-
         animate();
 
         window.addEventListener('resize', () => {
@@ -366,5 +699,6 @@
     }
 </script>
 
+<script src="ui-utils.js"></script>
 </body>
 </html>

@@ -17,8 +17,8 @@
 <body class="bg-gradient-to-b from-gray-950 via-gray-900 to-gray-950 text-gray-100 font-sans">
     <nav class="w-full bg-gray-900 bg-opacity-80 backdrop-blur-md border-b border-blue-500 border-opacity-30 p-4">
         <div class="max-w-7xl mx-auto flex items-center justify-between">
-            <h1 class="text-2xl font-bold text-blue-400">CEIT METAVERSE AND GAME - Connection Diagnostic</h1>
-            <a href="HomePage.html" class="text-blue-400 hover:text-blue-300">Back to Home</a>
+            <h1 class="text-3xl font-bold text-blue-400">CEIT METAVERSE AND GAME - Connection Diagnostic</h1>
+            <a href="HomePage.html" class="text-lg text-blue-400 hover:text-blue-300">Back to Home</a>
         </div>
     </nav>
 
@@ -184,7 +184,7 @@
             const statusDiv = document.getElementById('gamesStatus');
             statusDiv.innerHTML = '<p class="text-blue-400">Loading games...</p>';
             
-            const result = await apiCall(API_ENDPOINTS.gamesList);
+            const result = await apiCall(API_ENDPOINTS.gamesList).then(data => ({ success: true, data })).catch(err => ({ success: false, error: err.data?.error || err.message }));
             
             if (result.success) {
                 const gameCount = Array.isArray(result.data) ? result.data.length : 0;
@@ -192,7 +192,7 @@
                     <p class="text-green-400 font-bold mb-2">âœ“ Games Loaded!</p>
                     <p class="text-gray-300"><strong>Total Games:</strong> ${gameCount}</p>
                     <p class="text-gray-300"><strong>Response Time:</strong> Fast</p>
-                    ${gameCount > 0 ? `<p class="text-gray-300"><strong>Sample Game:</strong> ${result.data[0]?.title || 'Unknown'}</p>` : ''}
+                    ${gameCount > 0 ? `<p class="text-gray-300"><strong>Sample Game:</strong> ${escapeHtml(result.data[0]?.title || 'Unknown')}</p>` : ''}
                 `;
                 document.getElementById('gamesStatus').className = 'status-box bg-gray-900 p-4 rounded border-l-4 border-green-500';
             } else {
@@ -240,7 +240,7 @@
             
             statusDiv.innerHTML = '<p class="text-blue-400">Loading profile...</p>';
             
-            const result = await apiCall(API_ENDPOINTS.userProfile(userId));
+            const result = await apiCall(API_ENDPOINTS.userProfile(userId)).then(data => ({ success: true, data })).catch(err => ({ success: false, error: err.data?.error || err.message }));
             
             if (result.success) {
                 const user = result.data;
@@ -263,5 +263,6 @@
         // Initialize on page load
         window.addEventListener('load', displayConfig);
     </script>
+    <script src="ui-utils.js"></script>
 </body>
 </html>

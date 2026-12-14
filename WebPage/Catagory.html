@@ -24,7 +24,7 @@
 <body class="bg-black text-[#f5f5f7] min-h-screen">
     
     <!-- Navigation -->
-    <nav class="w-full nav-blur bg-black/80 border-b border-white/[0.06] px-6 h-14 flex items-center justify-between sticky top-0 z-40">
+    <nav class="w-full nav-blur bg-black/80 border-b border-white/[0.06] px-6 h-16 flex items-center justify-between sticky top-0 z-40">
         <div class="flex items-center gap-8">
             <a href="HomePage.html" class="hover:opacity-75 transition-opacity duration-200">
                 <div class="hidden sm:block">
@@ -32,10 +32,12 @@
                 </div>
                 <span class="text-sm font-semibold sm:hidden">CMG</span>
             </a>
-            <div class="hidden md:flex items-center gap-6">
-                <a href="HomePage.html" class="text-sm font-medium text-[#86868b] hover:text-[#f5f5f7] transition-colors">Home</a>
-                <a href="Catagory.html" class="text-sm font-medium text-[#f5f5f7]">Catalog</a>
-                <a href="About.html" class="text-sm font-medium text-[#86868b] hover:text-[#f5f5f7] transition-colors">About</a>
+            <div class="hidden md:flex items-center gap-8">
+                <a href="HomePage.html" class="text-base font-medium text-[#86868b] hover:text-[#f5f5f7] transition-colors">Home</a>
+                <a href="Catagory.html" class="text-base font-medium text-[#f5f5f7]">Catalog</a>
+                <a href="About.html" class="text-base font-medium text-[#86868b] hover:text-[#f5f5f7] transition-colors">About</a>
+                <a href="ProjectPages/About-Project.html" class="text-base font-medium text-[#86868b] hover:text-[#f5f5f7] transition-colors">Projects</a>
+                <a href="ProjectPages/News.html" class="text-base font-medium text-[#86868b] hover:text-[#f5f5f7] transition-colors">News</a>
             </div>
         </div>
         <div class="flex items-center gap-3">
@@ -179,18 +181,18 @@
                 : PLACEHOLDER;
 
             const tags = Array.isArray(game.tags) && game.tags.length
-                ? game.tags.slice(0, 3).map(t => `<span class="text-xs bg-[#2c2c2e] text-[#86868b] px-2 py-0.5 rounded-full">${t}</span>`).join('')
-                : `<span class="text-xs bg-[#2c2c2e] text-[#86868b] px-2 py-0.5 rounded-full">${game.gameType || 'Game'}</span>`;
+                ? game.tags.slice(0, 3).map(t => `<span class="text-xs bg-[#2c2c2e] text-[#86868b] px-2 py-0.5 rounded-full">${escapeHtml(t)}</span>`).join('')
+                : `<span class="text-xs bg-[#2c2c2e] text-[#86868b] px-2 py-0.5 rounded-full">${escapeHtml(game.gameType || 'Game')}</span>`;
 
             card.innerHTML = `
                 <div class="h-40 bg-[#2c2c2e] overflow-hidden">
-                    <img loading="lazy" src="${imgSrc}" alt="${game.title}"
+                    <img loading="lazy" src="${escapeHtml(imgSrc)}" alt="${escapeHtml(game.title)}"
                          class="w-full h-full object-cover transition-transform duration-300 hover:scale-105"
                          onerror="this.src='${PLACEHOLDER}'" />
                 </div>
                 <div class="p-4">
-                    <h3 class="text-sm font-semibold mb-1 truncate text-[#f5f5f7]">${game.title}</h3>
-                    <p class="text-[#86868b] text-xs mb-3 line-clamp-2 leading-relaxed">${game.shortDesc || 'No description'}</p>
+                    <h3 class="text-sm font-semibold mb-1 truncate text-[#f5f5f7]">${escapeHtml(game.title)}</h3>
+                    <p class="text-[#86868b] text-xs mb-3 line-clamp-2 leading-relaxed">${escapeHtml(game.shortDesc || 'No description')}</p>
                     <div class="flex flex-wrap gap-1 mb-3">${tags}</div>
                     <button class="w-full bg-[#0071e3] hover:bg-[#0077ed] text-white px-3 py-2 rounded-full font-medium text-xs transition-colors">
                         Play Now

@@ -1,0 +1,23 @@
+{
+  "name": "ceitmetaverse-api",
+  "version": "4.0.0",
+  "description": "CEIT Metaverse API on Cloudflare Workers (D1 + R2)",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "db:migrate:local": "wrangler d1 migrations apply ceit-db --local",
+    "db:migrate": "wrangler d1 migrations apply ceit-db --remote",
+    "upload-files": "node scripts/upload-files-to-r2.js",
+    "setup": "node scripts/setup.js",
+    "import-data": "node scripts/export-postgres-to-d1.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "jose": "^6.3.1"
+  },
+  "devDependencies": {
+    "wrangler": "^4.173.1"
+  },
+  "private": true,
+  "type": "module"
+}

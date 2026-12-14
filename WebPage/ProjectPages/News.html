@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <script src="../env.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="News, activities, training, and events from CEIT Metaverse and Game at the National University of Laos.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <title>News &amp; Activities | CEIT Metaverse and Game</title>
+    <style>
+        body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
+        * { scrollbar-width: thin; scrollbar-color: #2c2c2e #111; }
+        ::-webkit-scrollbar { width: 5px; }
+        ::-webkit-scrollbar-track { background: #111; }
+        ::-webkit-scrollbar-thumb { background: #3a3a3c; border-radius: 4px; }
+        .nav-blur { backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px); }
+        .btn-primary { background: #0071e3; transition: background 0.2s ease; }
+        .btn-primary:hover { background: #0077ed; }
+        .activity-timeline { border-left: 1px solid rgba(0, 113, 227, 0.35); }
+    </style>
+</head>
+<body class="bg-black text-[#f5f5f7] min-h-screen flex flex-col">
+    <nav class="w-full nav-blur bg-black/80 border-b border-white/[0.06] px-6 h-16 flex items-center justify-between sticky top-0 z-40">
+        <div class="flex items-center gap-8">
+            <a href="../HomePage.html" class="hover:opacity-75 transition-opacity duration-200 flex items-center gap-2">
+                <img src="../Image/logo.png" alt="CEIT" class="h-7 w-auto hidden sm:block">
+                <span class="text-sm font-semibold sm:hidden tracking-wider text-[#0071e3]">CMG</span>
+            </a>
+            <div class="hidden md:flex items-center gap-8">
+                <a href="../HomePage.html" class="text-base font-medium text-[#86868b] hover:text-[#f5f5f7] transition-colors">Home</a>
+                <a href="../Catagory.html" class="text-base font-medium text-[#86868b] hover:text-[#f5f5f7] transition-colors">Catalog</a>
+                <a href="../About.html" class="text-base font-medium text-[#86868b] hover:text-[#f5f5f7] transition-colors">About</a>
+                <a href="About-Project.html" class="text-base font-medium text-[#86868b] hover:text-[#f5f5f7] transition-colors">Projects</a>
+                <a href="News.html" aria-current="page" class="text-base font-medium text-[#f5f5f7] border-b-2 border-[#0071e3] pb-1">News</a>
+            </div>
+        </div>
+        <a href="../Profile.html" class="btn-primary text-white text-base font-medium px-5 py-2.5 rounded-full">Profile</a>
+    </nav>
+
+    <main class="flex-1">
+        <section class="relative overflow-hidden px-6 pt-16 pb-12 sm:pt-20">
+            <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
+                <div class="absolute -top-24 left-1/4 w-[520px] h-[360px] bg-[#0071e3]/[0.14] rounded-full blur-[140px]"></div>
+                <div class="absolute bottom-0 right-10 w-[300px] h-[260px] bg-[#f0bd36]/[0.06] rounded-full blur-[120px]"></div>
+            </div>
+            <div class="relative max-w-6xl mx-auto">
+                <p class="text-[#0071e3] text-xs font-semibold tracking-[0.16em] uppercase mb-5">CEIT Metaverse and Game</p>
+                <h1 class="max-w-4xl text-4xl sm:text-6xl font-extrabold tracking-tight leading-[1.06] mb-5">
+                    News, activities <span class="text-[#f0bd36]">&amp;</span> ideas in progress
+                </h1>
+                <p class="max-w-2xl text-[#a1a1a6] text-lg leading-relaxed">
+                    Follow our training, school visits, exhibitions, and regional exchange—and see how those experiences shape the work we are building next.
+                </p>
+            </div>
+        </section>
+
+        <section class="px-6 pb-16">
+            <div class="max-w-6xl mx-auto grid lg:grid-cols-[1.15fr_0.85fr] gap-10 lg:gap-16">
+                <div>
+                    <div class="mb-8">
+                        <p class="text-xs font-semibold tracking-[0.15em] uppercase text-[#f0bd36] mb-2">Latest from the team</p>
+                        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mb-2">Activities and news</h2>
+                        <p class="text-sm text-[#a1a1a6]">Training, school visits, exhibitions, and regional exchange, newest first.</p>
+                    </div>
+
+                    <ol class="activity-timeline ml-1 pl-5 sm:pl-6" aria-label="Activities and news, newest first">
+                        <li class="relative pb-7 before:absolute before:-left-[25px] sm:before:-left-[29px] before:top-1 before:h-2.5 before:w-2.5 before:rounded-full before:border before:border-[#f0bd36] before:bg-[#f0bd36]">
+                            <p class="font-mono text-[11px] text-[#69b7ff] mb-1"><time datetime="2026-10-20">20 Oct 2026</time> <span class="ml-2 text-[#f0bd36]">UPCOMING EVENT</span></p>
+                            <h3 class="text-base font-semibold text-[#f5f5f7]">VR Day at NUOL</h3>
+                            <p class="text-sm text-[#a1a1a6] leading-relaxed">Open demonstrations of AEDES and the team's projects on campus, connected to the ASEAN-wide SIMPLE VR contest.</p>
+                        </li>
+                        <li class="relative pb-7 before:absolute before:-left-[25px] sm:before:-left-[29px] before:top-1 before:h-2.5 before:w-2.5 before:rounded-full before:border before:border-[#0071e3] before:bg-[#061329]">
+                            <p class="font-mono text-[11px] text-[#69b7ff] mb-1"><time datetime="2026-08-10">10-14 Aug 2026</time> <span class="ml-2 text-[#f0bd36]">TRAINING</span></p>
+                            <h3 class="text-base font-semibold text-[#f5f5f7]">AEDES VR and 3D development camp, Luang Prabang</h3>
+                            <p class="text-sm text-[#a1a1a6] leading-relaxed">Five-day intensive with ID trainers from Viet Nam for 21 team members, covering the GAMA-to-Unity workflow, Blender pipeline, spatial UI, and Quest 3 performance.</p>
+                        </li>
+                        <li class="relative pb-7 before:absolute before:-left-[25px] sm:before:-left-[29px] before:top-1 before:h-2.5 before:w-2.5 before:rounded-full before:border before:border-[#f0bd36] before:bg-[#f0bd36]">
+                            <p class="font-mono text-[11px] text-[#69b7ff] mb-1"><time datetime="2026-06-25">25-26 Jun 2026</time> <span class="ml-2 text-[#f0bd36]">EXHIBITION</span></p>
+                            <h3 class="text-base font-semibold text-[#f5f5f7]">ASEAN AMMSTI-22 Lao Side Event</h3>
+                            <p class="text-sm text-[#a1a1a6] leading-relaxed">Live AEDES demonstration on Quest 3 headsets for senior officials from the Ministry of Education and Sports and ASEAN delegates.</p>
+                        </li>
+                        <li class="relative pb-7 before:absolute before:-left-[25px] sm:before:-left-[29px] before:top-1 before:h-2.5 before:w-2.5 before:rounded-full before:border before:border-[#f0bd36] before:bg-[#f0bd36]">
+                            <p class="font-mono text-[11px] text-[#69b7ff] mb-1"><time datetime="2026-06-05">5-7 Jun 2026</time> <span class="ml-2 text-[#f0bd36]">REGIONAL EXCHANGE</span></p>
+                            <h3 class="text-base font-semibold text-[#f5f5f7]">Lead instructors at KKU Metaverse, Khon Kaen University</h3>
+                            <p class="text-sm text-[#a1a1a6] leading-relaxed">A 12-member NUOL team was invited as lead lecturers and workshop instructors to help Khon Kaen University establish its own virtual-universe program.</p>
+                        </li>
+                        <li class="relative pb-7 before:absolute before:-left-[25px] sm:before:-left-[29px] before:top-1 before:h-2.5 before:w-2.5 before:rounded-full before:border before:border-[#0071e3] before:bg-[#061329]">
+                            <p class="font-mono text-[11px] text-[#69b7ff] mb-1"><time datetime="2026-06">Jun 2026</time> <span class="ml-2 text-[#f0bd36]">TESTING</span></p>
+                            <h3 class="text-base font-semibold text-[#f5f5f7]">Module 1 test with 30 engineering students</h3>
+                            <p class="text-sm text-[#a1a1a6] leading-relaxed">An in-house playtest to tune controls and pacing.</p>
+                        </li>
+                        <li class="relative pb-7 before:absolute before:-left-[25px] sm:before:-left-[29px] before:top-1 before:h-2.5 before:w-2.5 before:rounded-full before:border before:border-[#f0bd36] before:bg-[#f0bd36]">
+                            <p class="font-mono text-[11px] text-[#69b7ff] mb-1"><time datetime="2026-05-29">29 May 2026</time> <span class="ml-2 text-[#f0bd36]">SCHOOL</span></p>
+                            <h3 class="text-base font-semibold text-[#f5f5f7]">Hakkeo School Science Fair</h3>
+                            <p class="text-sm text-[#a1a1a6] leading-relaxed">First full-school implementation of AEDES Module 1: 380 students in one day.</p>
+                        </li>
+                        <li class="relative pb-7 before:absolute before:-left-[25px] sm:before:-left-[29px] before:top-1 before:h-2.5 before:w-2.5 before:rounded-full before:border before:border-[#0071e3] before:bg-[#061329]">
+                            <p class="font-mono text-[11px] text-[#69b7ff] mb-1"><time datetime="2026-05">May 2026</time> <span class="ml-2 text-[#f0bd36]">PARTNER VISIT</span></p>
+                            <h3 class="text-base font-semibold text-[#f5f5f7]">World Mosquito Program and Save the Children trial Module 1</h3>
+                            <p class="text-sm text-[#a1a1a6] leading-relaxed">Vector-control specialists experienced the AEDES module first-hand.</p>
+                        </li>
+                        <li class="relative pb-7 before:absolute before:-left-[25px] sm:before:-left-[29px] before:top-1 before:h-2.5 before:w-2.5 before:rounded-full before:border before:border-[#0071e3] before:bg-[#061329]">
+                            <p class="font-mono text-[11px] text-[#69b7ff] mb-1"><time datetime="2026-03-06">6 Mar 2026</time> <span class="ml-2 text-[#f0bd36]">CONFERENCE</span></p>
+                            <h3 class="text-base font-semibold text-[#f5f5f7]">World Immersive Learning Lab 2026, UP Open University, Philippines</h3>
+                            <p class="text-sm text-[#a1a1a6] leading-relaxed">Presentation: “Multi-Perspective VR Disease Education.”</p>
+                        </li>
+                        <li class="relative before:absolute before:-left-[25px] sm:before:-left-[29px] before:top-1 before:h-2.5 before:w-2.5 before:rounded-full before:border before:border-[#0071e3] before:bg-[#061329]">
+                            <p class="font-mono text-[11px] text-[#69b7ff] mb-1"><time datetime="2025-12-14">14-16 Dec 2025</time> <span class="ml-2 text-[#f0bd36]">REGIONAL EXCHANGE</span></p>
+                            <h3 class="text-base font-semibold text-[#f5f5f7]">Observation visit with NSTDA, Thailand</h3>
+                            <p class="text-sm text-[#a1a1a6] leading-relaxed">An exchange visit with the SIMPLE partner team in Thailand.</p>
+                        </li>
+                    </ol>
+                </div>
+
+                <aside class="lg:pt-1">
+                    <div class="rounded-3xl border border-white/[0.08] bg-[#1c1c1e]/40 p-6 sm:p-8 lg:sticky lg:top-24">
+                        <p class="text-xs font-semibold tracking-[0.15em] uppercase text-[#0071e3] mb-3">What we're building toward</p>
+                        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mb-4">Learning through making</h2>
+                        <p class="text-[#a1a1a6] leading-relaxed mb-7">
+                            Our work brings together game development, 3D art, and immersive technology. We continue to create interactive experiences and develop skills that help students and collaborators turn new ideas into real projects.
+                        </p>
+                        <div class="grid grid-cols-2 gap-3">
+                            <div class="rounded-2xl border border-white/[0.08] bg-black/40 p-4">
+                                <p class="text-lg font-semibold text-[#f5f5f7]">Games</p>
+                                <p class="text-sm text-[#86868b] mt-1">Interactive design and development</p>
+                            </div>
+                            <div class="rounded-2xl border border-white/[0.08] bg-black/40 p-4">
+                                <p class="text-lg font-semibold text-[#f5f5f7]">3D</p>
+                                <p class="text-sm text-[#86868b] mt-1">Modeling and digital art</p>
+                            </div>
+                            <div class="rounded-2xl border border-white/[0.08] bg-black/40 p-4">
+                                <p class="text-lg font-semibold text-[#f5f5f7]">VR</p>
+                                <p class="text-sm text-[#86868b] mt-1">Immersive learning experiences</p>
+                            </div>
+                            <div class="rounded-2xl border border-white/[0.08] bg-black/40 p-4">
+                                <p class="text-lg font-semibold text-[#f5f5f7]">Training</p>
+                                <p class="text-sm text-[#86868b] mt-1">Practical skills for students</p>
+                            </div>
+                        </div>
+                        <a href="About-Project.html" class="inline-flex items-center gap-2 mt-7 text-sm font-semibold text-[#69b7ff] hover:text-white">
+                            Explore our projects <span aria-hidden="true">&rarr;</span>
+                        </a>
+                    </div>
+                </aside>
+            </div>
+        </section>
+    </main>
+
+    <footer class="border-t border-white/[0.06] py-8 px-6">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-[#86868b]">
+            <p>Copyright &copy; 2026 CEIT Metaverse and Game. All rights reserved.</p>
+            <a href="mailto:ceit.meta@nuol.edu.la" class="hover:text-[#f5f5f7]">ceit.meta@nuol.edu.la</a>
+        </div>
+    </footer>
+    <script src="../ui-utils.js"></script>
+</body>
+</html>
